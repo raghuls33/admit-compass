@@ -1,1 +1,925 @@
-{"KNOWN": {"39": {"moi": "no", "note": "Weimar HCI: MOI is not accepted; GRE not required but can help"}, "153": {"moi": "no", "note": "FH Dortmund: a bachelor taught in English is not sufficient proof of English; pre-check reopens mid-January (write from February); official deadline 15 June"}, "154": {"moi": "no", "note": "FH Dortmund: a bachelor taught in English is not sufficient proof of English; pre-check reopens mid-January (write from February); official deadline 15 June"}, "155": {"moi": "no", "act": "FH Dortmund says admission is closed until the pre-check reopens mid-January; the official non-EU deadline is 15 June (winter)", "note": "FH Dortmund: a bachelor taught in English is not sufficient proof of English"}, "202": {"moi": "yes", "note": "EBS: MOI accepted if the degree was taught and examined entirely in English; visa may still ask for IELTS/TOEFL. Private university with high tuition"}, "294": {"moi": "yes", "act": "Frankfurt UAS: minimum German grade 1.8 (1.9–2.5 only with extra relevant qualifications); at least 70% Computer Science content, maths not counted; winter intake only", "note": "Frankfurt UAS HIS: MOI accepted; no GRE/GMAT needed"}, "313": {"moi": "yes", "note": "FU Berlin Computational Sciences: a degree from an English-taught institution exempts from the English proof; winter intake only, 15 places; an engineering bachelor needs at least 20 CP of maths, chemistry and/or physics"}, "438": {"note": "Heilbronn: send programme-specific questions to the international application guide"}, "454": {"moi": "yes", "note": "HSBI confirmed that an English-medium degree (MOI) is accepted | HSBI Data Science: an English-medium degree is accepted. A separate uni-assist VPD is required. HSBI Research Master Data Science, from the programme page and flyer: 180 ECTS with a maths/statistics and computer science specialisation, taught entirely in English on the Gütersloh campus.", "appfee": "Needs a uni-assist VPD at about 75 EUR on top of the 30 EUR application fee.", "reqs": [[null, 0, "Bachelor specialised in mathematics or statistics AND computer science"]], "act": "A 180-ECTS bachelor is enough, but it must carry a specialisation in mathematics or statistics and in computer science. Applications run 1 December to 15 January for summer and 1 June to 15 July for winter."}, "633": {"moi": "no", "note": "Kiel CS: MOI not accepted; English certificate at B2 or higher needed; GRE not mandatory; deadline 15 December"}, "833": {"moi": "no", "note": "OVGU MDKE coordinator confirmed: only the university's accepted CEFR C1 certificates count, prerequisites are not negotiated (MOI not accepted; IELTS 7.0 per listing)"}, "860": {"moi": "no", "note": "RPTU ESY: MOI not sufficient, IELTS or TOEFL needed; GRE only recommended; next intake Winter 2027/28, deadline 30 Apr 2027"}, "874": {"sc": [["maths", 45]], "note": "RPTU website: at least 45 ECTS of maths, including ODE/PDE and numerics"}, "891": {"moi": "no", "note": "RWTH Data Science FAQ: MOI certificates are not accepted; GRE required for non-EU (Q 75th percentile, V 15th, AW 3.5)"}, "919": {"bad": "RWTH says this programme is being discontinued; RWTH points to Data Science or Human-Centered Intelligent Systems instead", "note": "RWTH SSE: M.Sc. Software Systems Engineering will be discontinued"}, "1053": {"sc": [["stats", 8]], "note": "TU Dortmund confirmed: at least 8 ECTS of pure statistics, applied strictly"}, "1074": {"act": "THWS tests maths and CS module grades one by one; a 2.0 overall was excluded on this in Nov 2026", "pen": -15}, "1104": {"moi": "yes", "note": "TUM CIT office: sent only links. TUM rule: a bachelor's with more than 50% taught in English counts as English proof (transcript or degree certificate; add an official MOI letter if the transcript does not state the language). Summer 2027 deadline (30 Nov) has passed; next: Winter 2027/28, deadline 31 May 2027"}, "1109": {"moi": "yes", "note": "TUM CIT office: sent only links. TUM rule: a bachelor's with more than 50% taught in English counts as English proof (transcript or degree certificate; add an official MOI letter if the transcript does not state the language). Summer 2027 deadline (30 Nov) has passed; next: Winter 2027/28, deadline 31 May 2027"}, "1110": {"moi": "yes", "note": "TUM CIT office: sent only links. TUM rule: a bachelor's with more than 50% taught in English counts as English proof (transcript or degree certificate; add an official MOI letter if the transcript does not state the language). Summer 2027 deadline (30 Nov) has passed; next: Winter 2027/28, deadline 31 May 2027"}, "1192": {"mg": 2, "pen": -10, "penl": "Mandatory aptitude test (English track)", "gerlate": 1, "moi": "committee", "act": "English track needs a German grade of 2.0 or better, a mandatory aptitude test, and German A1 by the end of enrolment; apply via uni-assist as \"Wirtschaftsinformatik, M.Sc - englische Studiengangsvariante\"", "note": "THM: an MOI certificate for a degree taught and examined entirely in English can be recognised as B2 proof; recognition is decided by the committee and cannot be confirmed in advance"}, "1225": {"note": "TU Braunschweig: Microelectronics track can be completed in English; Summer 2027 application 1 Dec 2026 - 15 Jan 2027; suitability is checked only after you apply; ask International House about accepted language proof"}, "1255": {"moi": "yes", "act": "Needs basic knowledge (at least one module each) in 6 of 8 electrical/communications topics: EE fundamentals, maths, CS/programming, signals and systems, communications engineering, circuit technology, EM fields and waves, semiconductor technology", "note": "Ulm CIT: MOI confirmation accepted; no GRE; summer intake only; Summer 2027 round is closed; next round Summer 2028, apply 15 Aug - 30 Sep 2027"}, "1271": {"moi": "yes", "note": "Emden/Leer coordination office: no IELTS/TOEFL needed if official confirmation shows English was the sole language of instruction and examination (e.g. noted on the diploma). Summer 2027 non-EU deadline (30 Sep 2026) has passed; next: Winter 2027/28, 30 Apr 2027"}, "1272": {"moi": "yes", "note": "Emden/Leer coordination office: no IELTS/TOEFL needed if official confirmation shows English was the sole language of instruction and examination (e.g. noted on the diploma). Summer 2027 non-EU deadline (30 Sep 2026) has passed; next: Winter 2027/28, 30 Apr 2027"}, "1287": {"mg": 2.7, "dls": [["s", "all", 1, 3], ["w", "all", 1, 9]], "reqs": [[null, 5, "Multivariate calculus or analysis"], [null, 5, "Linear algebra"], [["prog"], 4, "Fundamentals of higher programming languages"], [null, 4, "Practical programming experience, for example a lab course"], [["tcs", "math"], 5, "Algorithms or numerical methods"], [["tcs", "data"], 5, "Discrete structures, databases or data engineering"], [["ai", "data"], 4, "Data science or machine learning"]], "act": "Seven separate credit minimums, each checked against your module descriptions: a transcript title alone is not enough. Overall bachelor grade must be 2.70 or better. Regular deadlines are 1 March for summer and 1 September for winter, but non-EU applicants who need a visa are advised to apply by 1 November for summer and 1 May for winter. You may apply with 85% of your bachelor credits done; missing credits then count as 4.0 when your grade is worked out.", "moi": "yes", "note": "Augsburg Data Science, from the programme's own admission page: seven subject minimums rather than one, namely multivariate calculus 5, linear algebra 5, programming fundamentals 4, practical programming 4, algorithms or numerics 5, discrete structures or databases 5, and data science or machine learning 4 ECTS. A selection committee reviews the documents, with no written exam or interview. English B2, no German needed."}, "1459": {"moi": "yes", "note": "Göttingen FAQ: a degree taught exclusively in English is sufficient proof of C1 | Göttingen Applied Computer Science: an English-taught degree is accepted as proof; no uni-assist, no GRE and no APS needed; 1 November for the summer semester and 1 May for the winter semester", "dls": [["s", "all", 1, 11], ["w", "all", 1, 5]], "act": "Needs at least 60 ECTS in data science, computer science, maths or statistics. All international applicants sit an online aptitude test."}, "1460": {"moi": "yes", "note": "Göttingen FAQ: a degree taught exclusively in English is sufficient proof of C1 | Göttingen Applied Data Science: an English-taught degree is accepted as proof; no uni-assist, no GRE and no APS needed; both intakes run, with 1 November for the summer semester and 1 May for the winter semester", "dls": [["s", "all", 1, 11], ["w", "all", 1, 5]], "act": "Needs at least 60 ECTS in data science, computer science, maths or statistics. All international applicants sit an online aptitude test in maths, statistics and computer science; the dMAT Data Science is strongly encouraged."}, "1541": {"moi": "yes", "note": "Kassel AI & Data Science accepts an MOI certificate"}, "1590": {"sc": [], "act": "This is the part-time continuing-education Data Science master at the School of Business and Economics: about 4,238 EUR per semester and one year of relevant professional experience. It is a different programme from the free full-time M.Sc. Data Science run by the Center for Data Science.", "note": "University of Münster runs two Data Science masters. This record is the part-time professional one."}, "1633": {"act": "HPI application form asks non-EU applicants for GRE scores: confirm before applying"}, "1670": {"moi": "yes", "act": "Each specialisation needs specific credits; Computational Electrical Engineering: electromagnetic fields and waves at least 3 CP, mathematics at least 18 CP, programming at least 6 CP", "note": "Rostock CSE: English-taught bachelor means no further English certificate; GRE not needed; apply via uni-assist; no pre-check before applying"}, "1749": {"degs": ["computer science", "engineering", "informatics"], "moi": "yes", "sc": [["stats", 0], ["mathstat", 28]], "act": "Online and part-time, and it asks for one year of full-time work experience after the bachelor. A German student visa needs full-time in-person study, so this is not a route for a fresh graduate who needs a visa.", "note": "Lübeck AI: \"a certificate indicating the MOI will be sufficient\"; 28 CP across analysis, linear algebra and statistics combined | Lübeck AI: an MOI certificate is sufficient, and 28 CP across analysis, linear algebra and statistics combined.", "visa": "parttime", "expyears": 1}, "1298": {"note": "Augsburg Mathematics and Computer Science: MOI sufficient; GRE/GMAT not considered; Summer 2027 exclusion deadline 1 March 2027", "moi": "yes", "dls": [["s", "all", 1, 3], ["w", "all", 15, 4]], "act": "Visa applicants should apply by 1 November; a late application is still processed but the admission is valid for one semester only, with no extension."}, "1015": {"note": "Saarland Quantum Information Theory: MOI certificate accepted for a bachelor taught entirely in English, no IELTS/TOEFL; no GRE/GMAT; Summer 2027 deadline has passed, next intake Winter 2027/28 with deadline 31 May 2027", "moi": "yes", "dls": [["w", "all", 31, 5]]}, "941": {"note": "RUB Computational Engineering: MOI is sufficient; GRE/GMAT not required, a bonus only; non-EU deadline 15 May, so the intake is winter", "moi": "yes", "dls": [["w", "non-EU", 15, 5]]}, "777": {"note": "Nordhausen Computer Engineering for IoT Systems: MOI accepted, or IELTS 6.0; apply via uni-assist 1 Nov to 31 Mar for the winter semester, no pre-check; uni-assist takes 6 to 8 weeks", "moi": "yes", "dls": [["w", "all", 31, 3]], "act": "The bachelor grade must be 2.5 German or better; APS is mandatory; a 180-ECTS bachelor starts in winter and a 210-ECTS bachelor in summer."}, "458": {"note": "H-BRS Game Technologies: proof that the degree was taught entirely in English replaces a language certificate; no pre-assessment; the programme starts in the winter semester only", "moi": "yes", "dls": [["w", "non-EU", 15, 2]], "act": "Applicants with an international bachelor apply through uni-assist between 15 November and 15 February for the following winter semester."}, "379": {"note": "HTW Berlin Professional IT Business & Digitalisation: MOI accepted, reviewed with the full application; no GRE/GMAT, include APS; winter intake only with 25 places; deadline 28 February; tuition about 4,750 EUR per semester", "moi": "yes", "dls": [["w", "all", 28, 2]], "act": "Requires at least one year of relevant professional experience by the start of studies, though you may apply before you have it.", "expyears": 1}, "259": {"note": "FAU Computational and Applied Mathematics: an MOI certificate is sufficient; no GRE; Summer 2027 is possible with deadline 15 January 2027. Maths-heavy programme", "moi": "yes", "dls": [["s", "all", 15, 1], ["w", "all", 15, 7]], "act": "Some fundamental lectures run in winter only, so a summer start is less straightforward."}, "127": {"note": "TU Chemnitz Information and Communication Systems: MOI usually accepted if the degree was fully in English; no GRE, APS needed; Summer 2027 open via uni-assist until 15 January 2027 with no special approval | From the faculty's own programme page and flyer: a vocationally-qualifying bachelor in electrical engineering and information technology, or an equivalent programme in content; studies usually start in the winter semester.", "moi": "yes", "dls": [["s", "all", 15, 1], ["w", "all", 15, 7]], "act": "Only second-semester courses run in summer, so a summer start may extend your study time. This sits in the electrical engineering and IT faculty: check that your subject fits. Admission is unrestricted, so there is no grade cut-off, but the subject check is real: this sits in the electrical engineering and information technology faculty and the published requirement is an EE/IT bachelor or an equivalent one. An AI or computer science degree is judged case by case, and signal processing, communications or electronics modules are what the committee looks for.", "reqs": [[null, 0, "A bachelor in electrical engineering and information technology, or one equivalent in content: the faculty judges this from your transcript"]]}, "43": {"note": "HDBW Cyber Security: MOI accepted for a degree taught and examined entirely in English, no IELTS/TOEFL; no GRE/GMAT; Summer 2027 possible with an international deadline of 14 January 2027; the Programme Director takes the final decision. Private university in Munich", "moi": "yes", "dls": [["s", "all", 14, 1], ["w", "all", 15, 7]]}, "1518": {"note": "Hildesheim Future Analytics: an MOI certificate is accepted as B2 proof if it confirms the entire bachelor was taught and examined in English, with no IELTS/TOEFL; upload it with all documents by the 15 December deadline", "moi": "yes", "dls": [["s", "all", 15, 12]]}, "801": {"note": "Osnabrück Cognitive Computing: an MOI is sufficient; Summer 2027 open via uni-assist with deadline 15 December 2026; winter 2027/28 runs April to 15 June 2027; semester fee about 459 EUR", "moi": "yes", "dls": [["s", "all", 15, 12], ["w", "all", 15, 6]], "act": "A consecutive programme: the committee judges whether your bachelor subject fits."}, "1270": {"note": "TH Ulm Intelligent Systems: MOI should be accepted; the programme runs in both summer and winter; the summer deadline is 6 December and the winter deadline 1 June", "moi": "yes", "dls": [["s", "all", 6, 12], ["w", "all", 1, 6]], "act": "Needs at least 60 ECTS in computer science subjects, and the place is decided by an aptitude procedure that includes an interview."}, "1256": {"note": "Ulm Artificial Intelligence for Connected Industries: MOI sufficient; summer applications run 15 October to 15 November and 2 December to 15 January, winter applications 1 April to 15 May and 1 June to 15 July", "moi": "yes", "dls": [["s", "all", 15, 1], ["w", "all", 15, 7]], "act": "Part-time continuing-education programme for working professionals, 90 ECTS, about 3,000 EUR in total; admission may come with extra mathematics requirements to clear in the first semester. APS needed for Indian degrees. Part-time continuing education: confirm student-visa eligibility before treating it as a fit.", "visa": "parttime"}, "1090": {"note": "TUM AI in Biomedicine: a confirmation that the language of instruction was English is sufficient; elite programme run with FAU Erlangen-Nürnberg; winter intake only, application 1 February to 31 May", "moi": "yes", "dls": [["w", "all", 31, 5]], "act": "Two-stage aptitude assessment: document review scored on curriculum and grade, then an interview."}, "1219": {"note": "TU Braunschweig Artificial Intelligence for Molecular Sciences: an MOI certificate is sufficient if the previous degree of at least two years was entirely in English; winter intake only, non-EU application 1 February to 15 March; no pre-check, the committee decides", "moi": "yes", "dls": [["w", "non-EU", 15, 3]], "act": "Life-sciences focus: check the admission regulations for the subject requirements."}, "196": {"note": "TU Dresden Transportation Economics and Data Science: an official university MOI certificate is accepted; studies begin in the winter semester only, with non-EU applications 1 April to 13 May and EU applications to 15 July", "moi": "yes", "dls": [["w", "non-EU", 13, 5]], "act": "Admission runs through an aptitude assessment; there is no NC."}, "451": {"note": "Hertie School Data Science and AI for Public Policy: an MOI certificate is accepted if it states the entire programme was in English, and the test is then waived automatically; winter intake only, starting in September", "moi": "yes", "dls": [["w", "non-EU", 15, 1]], "act": "Private school: tuition is about 18,250 EUR per year. Non-EU priority deadline 15 January, final deadline 1 May."}, "427": {"note": "Heidelberg Mathematics of Machine Learning and Data Science: the MOI certificate for a programme conducted in English covers the language requirement; winter intake only, application 1 April to 15 May", "moi": "yes", "dls": [["w", "all", 15, 5]], "act": "Built on a mathematics bachelor: an AI or computer science degree may not carry enough pure maths."}, "378": {"note": "HTW Berlin Project Management and Data Science: the official MOI certificate is accepted; applications run 1 November to 28 February for an October start", "moi": "yes", "dls": [["w", "all", 28, 2]], "act": "Requires at least one year of professional experience after the bachelor, and tuition is about 4,400 EUR per semester.", "expyears": 1}, "285": {"note": "Frankfurt School Artificial Intelligence and Data Science: an MOI letter is sufficient as proof of English; private school with tuition about 35,500 EUR; studies start in late August and the deadline is 30 June", "moi": "yes", "dls": [["w", "all", 30, 6]], "act": "Requires a valid GMAT or GRE score or the Frankfurt School admission test, plus an admissions interview."}, "654": {"note": "KLU Business Analytics and Data Science: MOI accepted, though admissions may still decide otherwise on review; studies start every September, applications open 1 November, early-bird 15 January, non-EU recommended by 31 March", "moi": "yes", "dls": [["w", "non-EU", 31, 3]], "act": "Private university: tuition is roughly 16,400 to 24,600 EUR per year, plus a 50 EUR application fee."}, "525": {"note": "ISM Business Intelligence and Data Science: MOI certificates are accepted and there is no application fee; apply for an eligibility check and then an online meeting; the semester starts in September and visa applicants must apply by 15 July", "moi": "yes", "dls": [["w", "non-EU", 15, 7]], "act": "Private school: tuition is about 12,960 EUR per year."}, "434": {"sc": [["mathcsai", 50]], "act": "Needs a first degree of 210 ECTS. At least 50 ECTS across mathematics, computer science and artificial intelligence combined, of which at least 10 ECTS in artificial intelligence. Applicants short of 210 ECTS are asked to earn 30 extra ECTS before registering for the master thesis.", "note": "Heilbronn Applied Artificial Intelligence, from the programme's own admission page: the 50 ECTS rule covers maths, computer science and AI together, not mathematics alone."}, "1618": {"moi": "yes", "dls": [["s", "all", 15, 12], ["w", "all", 31, 5]], "act": "Hard credit gates, checked only after you apply: the bachelor needs a computer science and mathematics component of at least 120 ECTS, within which at least 35 ECTS in mathematics including theoretical computer science, and at least 40 ECTS in computer science. Missing credits cannot be made up after enrolment. International applicants with a degree from abroad must also show German at A1 CEFR; Passau offers free German courses.", "note": "Passau Artificial Intelligence Engineering, from the programme's own application FAQ: unless English was the language of instruction for your prior university education you must supply a B2 certificate, so an MOI is accepted. A first degree completed exclusively in English counts as proof. Both intakes run: apply 1 November to 15 December for the summer semester and 1 April to 31 May for the winter semester. Credit rules from the programme FAQ: 120 ECTS computer science and mathematics overall, at least 35 ECTS maths including theoretical computer science, at least 40 ECTS computer science. A degree that falls short is not admitted, and there is no pre-screening.", "sc": [["csmath", 120], ["mathtcs", 35], ["cs", 40]]}, "405": {"note": "TUHH Data Science: MOI not accepted anywhere in the university; only native speakers from Australia, the UK, Ireland, the US, New Zealand and Canada are exempt. Winter intake only. No tuition, semester fee about 390 EUR.", "act": "Strict grade pre-check before the application opens.", "moi": "no", "dls": [["w", "all", 1, 3]]}, "1729": {"note": "Tübingen Machine Learning: MOI not accepted, a formal English test is required.", "moi": "no"}, "338": {"note": "Fulda Data Science: MOI not accepted. Winter intake only.", "act": "German at A2 and an admission exam are also required.", "moi": "no"}, "765": {"note": "Mittweida Applied Mathematics for Network and Data Sciences: MOI not accepted; IELTS 6.0 or Duolingo 110 required.", "moi": "no"}, "1003": {"note": "Saarland Language Science and Technology: MOI not accepted. Winter intake only, deadline 15 February 2027.", "moi": "no", "dls": [["w", "all", 15, 2]]}, "1238": {"note": "TU Ilmenau Research in Computer and Systems Engineering: MOI not sufficient, a language certificate from the university list is required.", "act": "A B2 test gives conditional admission; C1 gives direct admission.", "moi": "no"}, "1232": {"note": "TU Ilmenau Communications and Signal Processing: MOI not accepted, a certificate from the university list is required. Winter intake only.", "moi": "no"}, "1671": {"note": "Rostock Computer Science International: MOI not accepted, TOEFL iBT 94 or IELTS 7.0 required. GRE not needed.", "act": "Needs a computer science bachelor of at least 180 CP with at least 85% of the maximum grade, plus 18 CP maths and 12 CP theoretical computer science.", "moi": "no", "mg": null}, "1111": {"note": "TUM Information Engineering: MOI not accepted, only a recognised test or an English bachelor thesis. GRE or GATE required.", "act": "GRE is required, and the summer window closed on 30 November.", "moi": "no", "dls": [["w", "all", 31, 5]]}, "1228": {"note": "TU Ilmenau Data Science: the MOI exemption is by nationality only and India is not on the list, so a test is required.", "moi": "no"}, "129": {"note": "TU Chemnitz accepts a completed English-taught degree across the university. | From Chemnitz's English master's brochure: a vocationally-qualifying bachelor in Applied Computer Science or Computer Science, or an equivalent programme in content.", "moi": "yes", "reqs": [[null, 0, "A bachelor in applied computer science or computer science, or one equivalent in content"]], "act": "Asks for a bachelor in applied computer science or computer science, or an equivalent programme judged on content."}, "802": {"note": "Osnabrück Cognitive Science: an English-taught degree covers the B2 requirement.", "moi": "yes", "dls": [["s", "all", 15, 12], ["w", "all", 15, 6]]}, "90004": {"note": "Münster Data Science: at least 20 ECTS of mathematics, non-compensable.", "act": "The 20 ECTS of mathematics are applied strictly and cannot be made up with other subjects.", "reqs": [[["math"], 20, "mathematics, strict and not compensable"]]}, "90003": {"note": "Albstadt-Sigmaringen AI Computing Systems: German B1 is required for admission.", "act": "Needs German at B1 for admission, so it is not an English-only route.", "moi": "na"}, "1305": {"appfee": "Non-EU application fee of about 60 EUR."}, "1156": {"e1": 210, "e2": null, "reqs": [[null, 0, "Aptitude procedure: the faculty assesses your transcript and may ask for evidence of AI and machine-learning knowledge"]], "act": "Needs a bachelor of at least 210 ECTS in AI, data science, computer science, mathematics, engineering or computational linguistics. The examination regulations allow an exception down to 180 ECTS, but THI's own master application page states plainly that 180 ECTS cannot be admitted, so treat 210 as the real gate and ask the faculty before applying if you are short. A practical semester can be credited with up to 30 ECTS.", "note": "THI Artificial Intelligence, from the study and examination regulations of 06.11.2023 and the university's master application FAQ: 210 ECTS in a listed field plus an aptitude procedure."}, "1155": {"reqs": [[null, 0, "Aptitude procedure, weighted on an electrical engineering, information technology, mathematics or computer science degree"]], "act": "Asks for a bachelor of 210 ECTS in engineering, natural sciences or computer science, with demonstrated knowledge of information technology, programming, software development and mathematics, and experience in solving engineering problems. English at B2 must be evidenced.", "note": "THI AI Engineering of Autonomous Systems, from the programme's examination regulations of 29 April 2024 and the official DAAD entry: 210 ECTS and an aptitude procedure that weights the degree subject."}}, "UNI_MOI": {"Hamburg University of Technology": {"moi": "no", "note": "TUHH Student Counselling: every applicant needs a recognised English test, even with English-taught studies; only native speakers from AU, UK, IE, US, NZ, CA are exempt. Strict GPA pre-check before the application opens; no tuition, about €390 semester fee"}, "University of Kassel": {"moi": "no", "note": "Kassel accepts an MOI certificate only for the M.Sc. Artificial Intelligence and Data Science"}, "Technische Hochschule Ingolstadt": {"moi": "yes", "note": "THI accepts an MOI certificate"}, "Hochschule Fresenius - University of Applied Sciences": {"moi": "no", "note": "Fresenius confirmed: MOI letter not sufficient, TOEFL/IELTS (B2) mandatory unless English is a national language of your degree country; private, EUR 23,495 tuition for the 2-year master incl. EUR 695 registration; online Teams interview"}, "Trier University": {"moi": "no", "note": "Trier confirmed (Data Science examination committee): MOI not accepted university-wide, only a proper language certificate; apply on Trier's own portal, not uni-assist"}}}
+{
+ "KNOWN": {
+  "39": {
+   "moi": "no",
+   "note": "Weimar HCI: MOI is not accepted; GRE not required but can help"
+  },
+  "153": {
+   "moi": "no",
+   "note": "FH Dortmund: a bachelor taught in English is not sufficient proof of English; pre-check reopens mid-January (write from February); official deadline 15 June"
+  },
+  "154": {
+   "moi": "no",
+   "note": "FH Dortmund: a bachelor taught in English is not sufficient proof of English; pre-check reopens mid-January (write from February); official deadline 15 June"
+  },
+  "155": {
+   "moi": "no",
+   "act": "FH Dortmund says admission is closed until the pre-check reopens mid-January; the official non-EU deadline is 15 June (winter)",
+   "note": "FH Dortmund: a bachelor taught in English is not sufficient proof of English"
+  },
+  "202": {
+   "moi": "yes",
+   "note": "EBS: MOI accepted if the degree was taught and examined entirely in English; visa may still ask for IELTS/TOEFL. Private university with high tuition"
+  },
+  "294": {
+   "moi": "yes",
+   "act": "Frankfurt UAS: minimum German grade 1.8 (1.9–2.5 only with extra relevant qualifications); at least 70% Computer Science content, maths not counted; winter intake only",
+   "note": "Frankfurt UAS HIS: MOI accepted; no GRE/GMAT needed"
+  },
+  "313": {
+   "moi": "yes",
+   "note": "FU Berlin Computational Sciences: a degree from an English-taught institution exempts from the English proof; winter intake only, 15 places; an engineering bachelor needs at least 20 CP of maths, chemistry and/or physics"
+  },
+  "438": {
+   "note": "Heilbronn: send programme-specific questions to the international application guide"
+  },
+  "454": {
+   "moi": "yes",
+   "note": "HSBI confirmed that an English-medium degree (MOI) is accepted | HSBI Data Science: an English-medium degree is accepted. A separate uni-assist VPD is required. HSBI Research Master Data Science, from the programme page and flyer: 180 ECTS with a maths/statistics and computer science specialisation, taught entirely in English on the Gütersloh campus.",
+   "appfee": "Needs a uni-assist VPD at about 75 EUR on top of the 30 EUR application fee.",
+   "reqs": [
+    [
+     null,
+     0,
+     "Bachelor specialised in mathematics or statistics AND computer science"
+    ]
+   ],
+   "act": "A 180-ECTS bachelor is enough, but it must carry a specialisation in mathematics or statistics and in computer science. Applications run 1 December to 15 January for summer and 1 June to 15 July for winter."
+  },
+  "633": {
+   "moi": "no",
+   "note": "Kiel CS: MOI not accepted; English certificate at B2 or higher needed; GRE not mandatory; deadline 15 December"
+  },
+  "833": {
+   "moi": "no",
+   "note": "OVGU MDKE coordinator confirmed: only the university's accepted CEFR C1 certificates count, prerequisites are not negotiated (MOI not accepted; IELTS 7.0 per listing)"
+  },
+  "860": {
+   "moi": "no",
+   "note": "RPTU ESY: MOI not sufficient, IELTS or TOEFL needed; GRE only recommended; next intake Winter 2027/28, deadline 30 Apr 2027"
+  },
+  "874": {
+   "sc": [
+    [
+     "maths",
+     45
+    ]
+   ],
+   "note": "RPTU website: at least 45 ECTS of maths, including ODE/PDE and numerics"
+  },
+  "891": {
+   "moi": "no",
+   "note": "RWTH Data Science FAQ: MOI certificates are not accepted; GRE required for non-EU (Q 75th percentile, V 15th, AW 3.5)"
+  },
+  "919": {
+   "bad": "RWTH says this programme is being discontinued; RWTH points to Data Science or Human-Centered Intelligent Systems instead",
+   "note": "RWTH SSE: M.Sc. Software Systems Engineering will be discontinued"
+  },
+  "1053": {
+   "sc": [
+    [
+     "stats",
+     8
+    ]
+   ],
+   "note": "TU Dortmund confirmed: at least 8 ECTS of pure statistics, applied strictly"
+  },
+  "1074": {
+   "act": "THWS tests maths and CS module grades one by one; a 2.0 overall was excluded on this in Nov 2026",
+   "pen": -15
+  },
+  "1104": {
+   "moi": "yes",
+   "note": "TUM CIT office: sent only links. TUM rule: a bachelor's with more than 50% taught in English counts as English proof (transcript or degree certificate; add an official MOI letter if the transcript does not state the language). Summer 2027 deadline (30 Nov) has passed; next: Winter 2027/28, deadline 31 May 2027"
+  },
+  "1109": {
+   "moi": "yes",
+   "note": "TUM CIT office: sent only links. TUM rule: a bachelor's with more than 50% taught in English counts as English proof (transcript or degree certificate; add an official MOI letter if the transcript does not state the language). Summer 2027 deadline (30 Nov) has passed; next: Winter 2027/28, deadline 31 May 2027"
+  },
+  "1110": {
+   "moi": "yes",
+   "note": "TUM CIT office: sent only links. TUM rule: a bachelor's with more than 50% taught in English counts as English proof (transcript or degree certificate; add an official MOI letter if the transcript does not state the language). Summer 2027 deadline (30 Nov) has passed; next: Winter 2027/28, deadline 31 May 2027"
+  },
+  "1192": {
+   "mg": 2,
+   "pen": -10,
+   "penl": "Mandatory aptitude test (English track)",
+   "gerlate": 1,
+   "moi": "committee",
+   "act": "English track needs a German grade of 2.0 or better, a mandatory aptitude test, and German A1 by the end of enrolment; apply via uni-assist as \"Wirtschaftsinformatik, M.Sc - englische Studiengangsvariante\"",
+   "note": "THM: an MOI certificate for a degree taught and examined entirely in English can be recognised as B2 proof; recognition is decided by the committee and cannot be confirmed in advance"
+  },
+  "1225": {
+   "note": "TU Braunschweig: Microelectronics track can be completed in English; Summer 2027 application 1 Dec 2026 - 15 Jan 2027; suitability is checked only after you apply; ask International House about accepted language proof"
+  },
+  "1255": {
+   "moi": "yes",
+   "act": "Needs basic knowledge (at least one module each) in 6 of 8 electrical/communications topics: EE fundamentals, maths, CS/programming, signals and systems, communications engineering, circuit technology, EM fields and waves, semiconductor technology",
+   "note": "Ulm CIT: MOI confirmation accepted; no GRE; summer intake only; Summer 2027 round is closed; next round Summer 2028, apply 15 Aug - 30 Sep 2027"
+  },
+  "1271": {
+   "moi": "yes",
+   "note": "Emden/Leer coordination office: no IELTS/TOEFL needed if official confirmation shows English was the sole language of instruction and examination (e.g. noted on the diploma). Summer 2027 non-EU deadline (30 Sep 2026) has passed; next: Winter 2027/28, 30 Apr 2027"
+  },
+  "1272": {
+   "moi": "yes",
+   "note": "Emden/Leer coordination office: no IELTS/TOEFL needed if official confirmation shows English was the sole language of instruction and examination (e.g. noted on the diploma). Summer 2027 non-EU deadline (30 Sep 2026) has passed; next: Winter 2027/28, 30 Apr 2027"
+  },
+  "1287": {
+   "mg": 2.7,
+   "dls": [
+    [
+     "s",
+     "all",
+     1,
+     3
+    ],
+    [
+     "w",
+     "all",
+     1,
+     9
+    ]
+   ],
+   "reqs": [
+    [
+     null,
+     5,
+     "Multivariate calculus or analysis"
+    ],
+    [
+     null,
+     5,
+     "Linear algebra"
+    ],
+    [
+     [
+      "prog"
+     ],
+     4,
+     "Fundamentals of higher programming languages"
+    ],
+    [
+     null,
+     4,
+     "Practical programming experience, for example a lab course"
+    ],
+    [
+     [
+      "tcs",
+      "math"
+     ],
+     5,
+     "Algorithms or numerical methods"
+    ],
+    [
+     [
+      "tcs",
+      "data"
+     ],
+     5,
+     "Discrete structures, databases or data engineering"
+    ],
+    [
+     [
+      "ai",
+      "data"
+     ],
+     4,
+     "Data science or machine learning"
+    ]
+   ],
+   "act": "Seven separate credit minimums, each checked against your module descriptions: a transcript title alone is not enough. Overall bachelor grade must be 2.70 or better. Regular deadlines are 1 March for summer and 1 September for winter, but non-EU applicants who need a visa are advised to apply by 1 November for summer and 1 May for winter. You may apply with 85% of your bachelor credits done; missing credits then count as 4.0 when your grade is worked out.",
+   "moi": "yes",
+   "note": "Augsburg Data Science, from the programme's own admission page: seven subject minimums rather than one, namely multivariate calculus 5, linear algebra 5, programming fundamentals 4, practical programming 4, algorithms or numerics 5, discrete structures or databases 5, and data science or machine learning 4 ECTS. A selection committee reviews the documents, with no written exam or interview. English B2, no German needed."
+  },
+  "1459": {
+   "moi": "yes",
+   "note": "Göttingen FAQ: a degree taught exclusively in English is sufficient proof of C1 | Göttingen Applied Computer Science: an English-taught degree is accepted as proof; no uni-assist, no GRE and no APS needed; 1 November for the summer semester and 1 May for the winter semester",
+   "dls": [
+    [
+     "s",
+     "all",
+     1,
+     11
+    ],
+    [
+     "w",
+     "all",
+     1,
+     5
+    ]
+   ],
+   "act": "Needs at least 60 ECTS in data science, computer science, maths or statistics. All international applicants sit an online aptitude test."
+  },
+  "1460": {
+   "moi": "yes",
+   "note": "Göttingen FAQ: a degree taught exclusively in English is sufficient proof of C1 | Göttingen Applied Data Science: an English-taught degree is accepted as proof; no uni-assist, no GRE and no APS needed; both intakes run, with 1 November for the summer semester and 1 May for the winter semester",
+   "dls": [
+    [
+     "s",
+     "all",
+     1,
+     11
+    ],
+    [
+     "w",
+     "all",
+     1,
+     5
+    ]
+   ],
+   "act": "Needs at least 60 ECTS in data science, computer science, maths or statistics. All international applicants sit an online aptitude test in maths, statistics and computer science; the dMAT Data Science is strongly encouraged."
+  },
+  "1541": {
+   "moi": "yes",
+   "note": "Kassel AI & Data Science accepts an MOI certificate"
+  },
+  "1590": {
+   "sc": [],
+   "act": "This is the part-time continuing-education Data Science master at the School of Business and Economics: about 4,238 EUR per semester and one year of relevant professional experience. It is a different programme from the free full-time M.Sc. Data Science run by the Center for Data Science.",
+   "note": "University of Münster runs two Data Science masters. This record is the part-time professional one."
+  },
+  "1633": {
+   "act": "HPI application form asks non-EU applicants for GRE scores: confirm before applying"
+  },
+  "1670": {
+   "moi": "yes",
+   "act": "Each specialisation needs specific credits; Computational Electrical Engineering: electromagnetic fields and waves at least 3 CP, mathematics at least 18 CP, programming at least 6 CP",
+   "note": "Rostock CSE: English-taught bachelor means no further English certificate; GRE not needed; apply via uni-assist; no pre-check before applying"
+  },
+  "1749": {
+   "degs": [
+    "computer science",
+    "engineering",
+    "informatics"
+   ],
+   "moi": "yes",
+   "sc": [
+    [
+     "stats",
+     0
+    ],
+    [
+     "mathstat",
+     28
+    ]
+   ],
+   "act": "Online and part-time, and it asks for one year of full-time work experience after the bachelor. A German student visa needs full-time in-person study, so this is not a route for a fresh graduate who needs a visa.",
+   "note": "Lübeck AI: \"a certificate indicating the MOI will be sufficient\"; 28 CP across analysis, linear algebra and statistics combined | Lübeck AI: an MOI certificate is sufficient, and 28 CP across analysis, linear algebra and statistics combined.",
+   "visa": "parttime",
+   "expyears": 1
+  },
+  "1298": {
+   "note": "Augsburg Mathematics and Computer Science: MOI sufficient; GRE/GMAT not considered; Summer 2027 exclusion deadline 1 March 2027",
+   "moi": "yes",
+   "dls": [
+    [
+     "s",
+     "all",
+     1,
+     3
+    ],
+    [
+     "w",
+     "all",
+     15,
+     4
+    ]
+   ],
+   "act": "Visa applicants should apply by 1 November; a late application is still processed but the admission is valid for one semester only, with no extension."
+  },
+  "1015": {
+   "note": "Saarland Quantum Information Theory: MOI certificate accepted for a bachelor taught entirely in English, no IELTS/TOEFL; no GRE/GMAT; Summer 2027 deadline has passed, next intake Winter 2027/28 with deadline 31 May 2027",
+   "moi": "yes",
+   "dls": [
+    [
+     "w",
+     "all",
+     31,
+     5
+    ]
+   ]
+  },
+  "941": {
+   "note": "RUB Computational Engineering: MOI is sufficient; GRE/GMAT not required, a bonus only; non-EU deadline 15 May, so the intake is winter",
+   "moi": "yes",
+   "dls": [
+    [
+     "w",
+     "non-EU",
+     15,
+     5
+    ]
+   ]
+  },
+  "777": {
+   "note": "Nordhausen Computer Engineering for IoT Systems: MOI accepted, or IELTS 6.0; apply via uni-assist 1 Nov to 31 Mar for the winter semester, no pre-check; uni-assist takes 6 to 8 weeks",
+   "moi": "yes",
+   "dls": [
+    [
+     "w",
+     "all",
+     31,
+     3
+    ]
+   ],
+   "act": "The bachelor grade must be 2.5 German or better; APS is mandatory; a 180-ECTS bachelor starts in winter and a 210-ECTS bachelor in summer."
+  },
+  "458": {
+   "note": "H-BRS Game Technologies: proof that the degree was taught entirely in English replaces a language certificate; no pre-assessment; the programme starts in the winter semester only",
+   "moi": "yes",
+   "dls": [
+    [
+     "w",
+     "non-EU",
+     15,
+     2
+    ]
+   ],
+   "act": "Applicants with an international bachelor apply through uni-assist between 15 November and 15 February for the following winter semester."
+  },
+  "379": {
+   "note": "HTW Berlin Professional IT Business & Digitalisation: MOI accepted, reviewed with the full application; no GRE/GMAT, include APS; winter intake only with 25 places; deadline 28 February; tuition about 4,750 EUR per semester",
+   "moi": "yes",
+   "dls": [
+    [
+     "w",
+     "all",
+     28,
+     2
+    ]
+   ],
+   "act": "Requires at least one year of relevant professional experience by the start of studies, though you may apply before you have it.",
+   "expyears": 1
+  },
+  "259": {
+   "note": "FAU Computational and Applied Mathematics: an MOI certificate is sufficient; no GRE; Summer 2027 is possible with deadline 15 January 2027. Maths-heavy programme",
+   "moi": "yes",
+   "dls": [
+    [
+     "s",
+     "all",
+     15,
+     1
+    ],
+    [
+     "w",
+     "all",
+     15,
+     7
+    ]
+   ],
+   "act": "Some fundamental lectures run in winter only, so a summer start is less straightforward."
+  },
+  "127": {
+   "note": "TU Chemnitz Information and Communication Systems: MOI usually accepted if the degree was fully in English; no GRE, APS needed; Summer 2027 open via uni-assist until 15 January 2027 with no special approval | From the faculty's own programme page and flyer: a vocationally-qualifying bachelor in electrical engineering and information technology, or an equivalent programme in content; studies usually start in the winter semester.",
+   "moi": "yes",
+   "dls": [
+    [
+     "s",
+     "all",
+     15,
+     1
+    ],
+    [
+     "w",
+     "all",
+     15,
+     7
+    ]
+   ],
+   "act": "Only second-semester courses run in summer, so a summer start may extend your study time. This sits in the electrical engineering and IT faculty: check that your subject fits. Admission is unrestricted, so there is no grade cut-off, but the subject check is real: this sits in the electrical engineering and information technology faculty and the published requirement is an EE/IT bachelor or an equivalent one. An AI or computer science degree is judged case by case, and signal processing, communications or electronics modules are what the committee looks for.",
+   "reqs": [
+    [
+     null,
+     0,
+     "A bachelor in electrical engineering and information technology, or one equivalent in content: the faculty judges this from your transcript"
+    ]
+   ]
+  },
+  "43": {
+   "note": "HDBW Cyber Security: MOI accepted for a degree taught and examined entirely in English, no IELTS/TOEFL; no GRE/GMAT; Summer 2027 possible with an international deadline of 14 January 2027; the Programme Director takes the final decision. Private university in Munich",
+   "moi": "yes",
+   "dls": [
+    [
+     "s",
+     "all",
+     14,
+     1
+    ],
+    [
+     "w",
+     "all",
+     15,
+     7
+    ]
+   ]
+  },
+  "1518": {
+   "note": "Hildesheim Future Analytics: an MOI certificate is accepted as B2 proof if it confirms the entire bachelor was taught and examined in English, with no IELTS/TOEFL; upload it with all documents by the 15 December deadline",
+   "moi": "yes",
+   "dls": [
+    [
+     "s",
+     "all",
+     15,
+     12
+    ]
+   ]
+  },
+  "801": {
+   "note": "Osnabrück Cognitive Computing: an MOI is sufficient; Summer 2027 open via uni-assist with deadline 15 December 2026; winter 2027/28 runs April to 15 June 2027; semester fee about 459 EUR",
+   "moi": "yes",
+   "dls": [
+    [
+     "s",
+     "all",
+     15,
+     12
+    ],
+    [
+     "w",
+     "all",
+     15,
+     6
+    ]
+   ],
+   "act": "A consecutive programme: the committee judges whether your bachelor subject fits."
+  },
+  "1270": {
+   "note": "TH Ulm Intelligent Systems: MOI should be accepted; the programme runs in both summer and winter; the summer deadline is 6 December and the winter deadline 1 June",
+   "moi": "yes",
+   "dls": [
+    [
+     "s",
+     "all",
+     6,
+     12
+    ],
+    [
+     "w",
+     "all",
+     1,
+     6
+    ]
+   ],
+   "act": "Needs at least 60 ECTS in computer science subjects, and the place is decided by an aptitude procedure that includes an interview."
+  },
+  "1256": {
+   "note": "Ulm Artificial Intelligence for Connected Industries: MOI sufficient; summer applications run 15 October to 15 November and 2 December to 15 January, winter applications 1 April to 15 May and 1 June to 15 July",
+   "moi": "yes",
+   "dls": [
+    [
+     "s",
+     "all",
+     15,
+     1
+    ],
+    [
+     "w",
+     "all",
+     15,
+     7
+    ]
+   ],
+   "act": "Part-time continuing-education programme for working professionals, 90 ECTS, about 3,000 EUR in total; admission may come with extra mathematics requirements to clear in the first semester. APS needed for Indian degrees. Part-time continuing education: confirm student-visa eligibility before treating it as a fit.",
+   "visa": "parttime"
+  },
+  "1090": {
+   "note": "TUM AI in Biomedicine: a confirmation that the language of instruction was English is sufficient; elite programme run with FAU Erlangen-Nürnberg; winter intake only, application 1 February to 31 May",
+   "moi": "yes",
+   "dls": [
+    [
+     "w",
+     "all",
+     31,
+     5
+    ]
+   ],
+   "act": "Two-stage aptitude assessment: document review scored on curriculum and grade, then an interview."
+  },
+  "1219": {
+   "note": "TU Braunschweig Artificial Intelligence for Molecular Sciences: an MOI certificate is sufficient if the previous degree of at least two years was entirely in English; winter intake only, non-EU application 1 February to 15 March; no pre-check, the committee decides",
+   "moi": "yes",
+   "dls": [
+    [
+     "w",
+     "non-EU",
+     15,
+     3
+    ]
+   ],
+   "act": "Life-sciences focus: check the admission regulations for the subject requirements."
+  },
+  "196": {
+   "note": "TU Dresden Transportation Economics and Data Science: an official university MOI certificate is accepted; studies begin in the winter semester only, with non-EU applications 1 April to 13 May and EU applications to 15 July",
+   "moi": "yes",
+   "dls": [
+    [
+     "w",
+     "non-EU",
+     13,
+     5
+    ]
+   ],
+   "act": "Admission runs through an aptitude assessment; there is no NC."
+  },
+  "451": {
+   "note": "Hertie School Data Science and AI for Public Policy: an MOI certificate is accepted if it states the entire programme was in English, and the test is then waived automatically; winter intake only, starting in September",
+   "moi": "yes",
+   "dls": [
+    [
+     "w",
+     "non-EU",
+     15,
+     1
+    ]
+   ],
+   "act": "Private school: tuition is about 18,250 EUR per year. Non-EU priority deadline 15 January, final deadline 1 May."
+  },
+  "427": {
+   "note": "Heidelberg Mathematics of Machine Learning and Data Science: the MOI certificate for a programme conducted in English covers the language requirement; winter intake only, application 1 April to 15 May",
+   "moi": "yes",
+   "dls": [
+    [
+     "w",
+     "all",
+     15,
+     5
+    ]
+   ],
+   "act": "Built on a mathematics bachelor: an AI or computer science degree may not carry enough pure maths."
+  },
+  "378": {
+   "note": "HTW Berlin Project Management and Data Science: the official MOI certificate is accepted; applications run 1 November to 28 February for an October start",
+   "moi": "yes",
+   "dls": [
+    [
+     "w",
+     "all",
+     28,
+     2
+    ]
+   ],
+   "act": "Requires at least one year of professional experience after the bachelor, and tuition is about 4,400 EUR per semester.",
+   "expyears": 1
+  },
+  "285": {
+   "note": "Frankfurt School Artificial Intelligence and Data Science: an MOI letter is sufficient as proof of English; private school with tuition about 35,500 EUR; studies start in late August and the deadline is 30 June",
+   "moi": "yes",
+   "dls": [
+    [
+     "w",
+     "all",
+     30,
+     6
+    ]
+   ],
+   "act": "Requires a valid GMAT or GRE score or the Frankfurt School admission test, plus an admissions interview."
+  },
+  "654": {
+   "note": "KLU Business Analytics and Data Science: MOI accepted, though admissions may still decide otherwise on review; studies start every September, applications open 1 November, early-bird 15 January, non-EU recommended by 31 March",
+   "moi": "yes",
+   "dls": [
+    [
+     "w",
+     "non-EU",
+     31,
+     3
+    ]
+   ],
+   "act": "Private university: tuition is roughly 16,400 to 24,600 EUR per year, plus a 50 EUR application fee."
+  },
+  "525": {
+   "note": "ISM Business Intelligence and Data Science: MOI certificates are accepted and there is no application fee; apply for an eligibility check and then an online meeting; the semester starts in September and visa applicants must apply by 15 July",
+   "moi": "yes",
+   "dls": [
+    [
+     "w",
+     "non-EU",
+     15,
+     7
+    ]
+   ],
+   "act": "Private school: tuition is about 12,960 EUR per year."
+  },
+  "434": {
+   "sc": [
+    [
+     "mathcsai",
+     50
+    ]
+   ],
+   "act": "Needs a first degree of 210 ECTS. At least 50 ECTS across mathematics, computer science and artificial intelligence combined, of which at least 10 ECTS in artificial intelligence. Applicants short of 210 ECTS are asked to earn 30 extra ECTS before registering for the master thesis.",
+   "note": "Heilbronn Applied Artificial Intelligence, from the programme's own admission page: the 50 ECTS rule covers maths, computer science and AI together, not mathematics alone."
+  },
+  "1618": {
+   "moi": "yes",
+   "dls": [
+    [
+     "s",
+     "all",
+     15,
+     12
+    ],
+    [
+     "w",
+     "all",
+     31,
+     5
+    ]
+   ],
+   "act": "Hard credit gates, checked only after you apply: the bachelor needs a computer science and mathematics component of at least 120 ECTS, within which at least 35 ECTS in mathematics including theoretical computer science, and at least 40 ECTS in computer science. Missing credits cannot be made up after enrolment. International applicants with a degree from abroad must also show German at A1 CEFR; Passau offers free German courses.",
+   "note": "Passau Artificial Intelligence Engineering, from the programme's own application FAQ: unless English was the language of instruction for your prior university education you must supply a B2 certificate, so an MOI is accepted. A first degree completed exclusively in English counts as proof. Both intakes run: apply 1 November to 15 December for the summer semester and 1 April to 31 May for the winter semester. Credit rules from the programme FAQ: 120 ECTS computer science and mathematics overall, at least 35 ECTS maths including theoretical computer science, at least 40 ECTS computer science. A degree that falls short is not admitted, and there is no pre-screening.",
+   "sc": [
+    [
+     "csmath",
+     120
+    ],
+    [
+     "mathtcs",
+     35
+    ],
+    [
+     "cs",
+     40
+    ]
+   ]
+  },
+  "405": {
+   "note": "TUHH Data Science: MOI not accepted anywhere in the university; only native speakers from Australia, the UK, Ireland, the US, New Zealand and Canada are exempt. Winter intake only. No tuition, semester fee about 390 EUR.",
+   "act": "Strict grade pre-check before the application opens.",
+   "moi": "no",
+   "dls": [
+    [
+     "w",
+     "all",
+     1,
+     3
+    ]
+   ]
+  },
+  "1729": {
+   "note": "Tübingen Machine Learning: MOI not accepted, a formal English test is required.",
+   "moi": "no"
+  },
+  "338": {
+   "note": "Fulda Data Science: MOI not accepted. Winter intake only.",
+   "act": "German at A2 and an admission exam are also required.",
+   "moi": "no"
+  },
+  "765": {
+   "note": "Mittweida Applied Mathematics for Network and Data Sciences: MOI not accepted; IELTS 6.0 or Duolingo 110 required.",
+   "moi": "no"
+  },
+  "1003": {
+   "note": "Saarland Language Science and Technology: MOI not accepted. Winter intake only, deadline 15 February 2027.",
+   "moi": "no",
+   "dls": [
+    [
+     "w",
+     "all",
+     15,
+     2
+    ]
+   ]
+  },
+  "1238": {
+   "note": "TU Ilmenau Research in Computer and Systems Engineering: MOI not sufficient, a language certificate from the university list is required.",
+   "act": "A B2 test gives conditional admission; C1 gives direct admission.",
+   "moi": "no"
+  },
+  "1232": {
+   "note": "TU Ilmenau Communications and Signal Processing: MOI not accepted, a certificate from the university list is required. Winter intake only.",
+   "moi": "no"
+  },
+  "1671": {
+   "note": "Rostock Computer Science International: MOI not accepted, TOEFL iBT 94 or IELTS 7.0 required. GRE not needed.",
+   "act": "Needs a computer science bachelor of at least 180 CP with at least 85% of the maximum grade, plus 18 CP maths and 12 CP theoretical computer science.",
+   "moi": "no",
+   "mg": null
+  },
+  "1111": {
+   "note": "TUM Information Engineering: MOI not accepted, only a recognised test or an English bachelor thesis. GRE or GATE required.",
+   "act": "GRE is required, and the summer window closed on 30 November.",
+   "moi": "no",
+   "dls": [
+    [
+     "w",
+     "all",
+     31,
+     5
+    ]
+   ]
+  },
+  "1228": {
+   "note": "TU Ilmenau Data Science: the MOI exemption is by nationality only and India is not on the list, so a test is required.",
+   "moi": "no"
+  },
+  "129": {
+   "note": "TU Chemnitz accepts a completed English-taught degree across the university. | From Chemnitz's English master's brochure: a vocationally-qualifying bachelor in Applied Computer Science or Computer Science, or an equivalent programme in content.",
+   "moi": "yes",
+   "reqs": [
+    [
+     null,
+     0,
+     "A bachelor in applied computer science or computer science, or one equivalent in content"
+    ]
+   ],
+   "act": "Asks for a bachelor in applied computer science or computer science, or an equivalent programme judged on content."
+  },
+  "802": {
+   "note": "Osnabrück Cognitive Science: an English-taught degree covers the B2 requirement.",
+   "moi": "yes",
+   "dls": [
+    [
+     "s",
+     "all",
+     15,
+     12
+    ],
+    [
+     "w",
+     "all",
+     15,
+     6
+    ]
+   ]
+  },
+  "90004": {
+   "note": "Münster Data Science: at least 20 ECTS of mathematics, non-compensable.",
+   "act": "The 20 ECTS of mathematics are applied strictly and cannot be made up with other subjects.",
+   "reqs": [
+    [
+     [
+      "math"
+     ],
+     20,
+     "mathematics, strict and not compensable"
+    ]
+   ]
+  },
+  "90003": {
+   "note": "Albstadt-Sigmaringen AI Computing Systems: German B1 is required for admission.",
+   "act": "Needs German at B1 for admission, so it is not an English-only route.",
+   "moi": "na"
+  },
+  "1305": {
+   "appfee": "Non-EU application fee of about 60 EUR."
+  },
+  "1156": {
+   "e1": 210,
+   "e2": null,
+   "reqs": [
+    [
+     null,
+     0,
+     "Aptitude procedure: the faculty assesses your transcript and may ask for evidence of AI and machine-learning knowledge"
+    ]
+   ],
+   "act": "Needs a bachelor of at least 210 ECTS in AI, data science, computer science, mathematics, engineering or computational linguistics. The examination regulations allow an exception down to 180 ECTS, but THI's own master application page states plainly that 180 ECTS cannot be admitted, so treat 210 as the real gate and ask the faculty before applying if you are short. A practical semester can be credited with up to 30 ECTS.",
+   "note": "THI Artificial Intelligence, from the study and examination regulations of 06.11.2023 and the university's master application FAQ: 210 ECTS in a listed field plus an aptitude procedure."
+  },
+  "1155": {
+   "reqs": [
+    [
+     null,
+     0,
+     "Aptitude procedure, weighted on an electrical engineering, information technology, mathematics or computer science degree"
+    ]
+   ],
+   "act": "Asks for a bachelor of 210 ECTS in engineering, natural sciences or computer science, with demonstrated knowledge of information technology, programming, software development and mathematics, and experience in solving engineering problems. English at B2 must be evidenced.",
+   "note": "THI AI Engineering of Autonomous Systems, from the programme's examination regulations of 29 April 2024 and the official DAAD entry: 210 ECTS and an aptitude procedure that weights the degree subject."
+  },
+  "1141": {
+   "moi": "no",
+   "mg": null,
+   "reqs": [
+    [
+     null,
+     0,
+     "A qualified degree in Mathematics, or Computer Science with a minor in Mathematics, or a comparable programme. A Computer Science degree WITHOUT a minor in Mathematics is not admitted."
+    ],
+    [
+     null,
+     0,
+     "BSc Mathematics: you are rejected if you are missing 30 or more ECTS of the Attachment 3 modules"
+    ],
+    [
+     null,
+     0,
+     "BSc Computer Science with a Mathematics minor: you are rejected if you are missing 14 or more ECTS of the Attachment 3 modules"
+    ],
+    [
+     null,
+     0,
+     "Calculus is not counted as Analysis. The programme expects Analysis at Rudin level, and engineering mathematics is explicitly judged to lack the required rigour."
+    ]
+   ],
+   "act": "A plain MOI letter is not accepted. English is proved either by 10 or more credits of English-taught modules in your bachelor, or by a bachelor thesis written in English, in both cases on the official confirmation form signed by your university. Otherwise TOEFL 88, IELTS 6.5 or an equivalent Cambridge certificate.",
+   "note": "TUM Mathematics in Data Science, confirmed by email from the programme's application office (Dr. Anna Veselovska, 9 December 2026). Note this is stricter than the general TUM rule: the programme office requires its own confirmation form, not an MOI certificate."
+  },
+  "1278": {
+   "moi": "yes",
+   "e1": 210,
+   "e2": 180,
+   "mg": null,
+   "dls": [
+    [
+     "s",
+     "all",
+     30,
+     11
+    ],
+    [
+     "w",
+     "all",
+     31,
+     5
+    ]
+   ],
+   "reqs": [
+    [
+     null,
+     0,
+     "A first degree in software engineering, or one with a demonstrably strong emphasis in that area"
+    ]
+   ],
+   "act": "210 ECTS is the gate, and uni-assist does the conversion, so your own estimate of your credits is not the figure used. If the assessment comes out at 180, you can still be admitted on condition that you make up the missing credits from modules of their BSc Applied Computer Science before you register for the master thesis. There is no minimum grade and no interview: where there are more applicants than places, selection is by points, up to 60 for the final grade, up to 25 for subject fit and up to 15 for professional practice and projects. No tuition fees, only the semester contribution, which includes a transport ticket for all of Thuringia. Apply through uni-assist, never directly to the department.",
+   "note": "FH Erfurt Software Engineering, confirmed by the department's standard reply (Sekretariat Angewandte Informatik, 9 December 2026). MOI accepted as proof of English at B2; the final call on an individual certificate rests with the student admissions office."
+  },
+  "295": {
+   "moi": "yes",
+   "dls": [
+    [
+     "s",
+     "all",
+     20,
+     10
+    ],
+    [
+     "w",
+     "all",
+     15,
+     4
+    ]
+   ],
+   "act": "An official MOI letter is accepted for the application itself, but the university warns that the German embassy may still ask for a standard English test certificate for the student visa, so budget for IELTS or TOEFL anyway. No GRE or GMAT.",
+   "note": "Frankfurt UAS Information Technology (M.Eng.), confirmed by the Studienbuero via its service desk (Ranzhi Liu, ticket SBIAS-16671, 9 December 2026). The summer-intake window for all international applications closes 20 October."
+  },
+  "35": {
+   "moi": "no",
+   "dls": [
+    [
+     "s",
+     "non-EU",
+     15,
+     1
+    ],
+    [
+     "s",
+     "EU",
+     31,
+     3
+    ],
+    [
+     "w",
+     "non-EU",
+     15,
+     7
+    ],
+    [
+     "w",
+     "EU",
+     30,
+     9
+    ]
+   ],
+   "act": "TOEFL or IELTS is required. No GRE or GMAT, though the office says a score can help. Apply through uni-assist.",
+   "note": "Bauhaus-Universitaet Weimar Computer Science for Digital Media, confirmed by International Admissions (Johanna Theuerkauf, 9 December 2026): MOI is not accepted. Summer 2027 is still open, with a uni-assist deadline of 15 January 2027."
+  }
+ },
+ "UNI_MOI": {
+  "Hamburg University of Technology": {
+   "moi": "no",
+   "note": "TUHH Student Counselling: every applicant needs a recognised English test, even with English-taught studies; only native speakers from AU, UK, IE, US, NZ, CA are exempt. Strict GPA pre-check before the application opens; no tuition, about €390 semester fee"
+  },
+  "University of Kassel": {
+   "moi": "no",
+   "note": "Kassel accepts an MOI certificate only for the M.Sc. Artificial Intelligence and Data Science"
+  },
+  "Technische Hochschule Ingolstadt": {
+   "moi": "yes",
+   "note": "THI accepts an MOI certificate"
+  },
+  "Hochschule Fresenius - University of Applied Sciences": {
+   "moi": "no",
+   "note": "Fresenius confirmed: MOI letter not sufficient, TOEFL/IELTS (B2) mandatory unless English is a national language of your degree country; private, EUR 23,495 tuition for the 2-year master incl. EUR 695 registration; online Teams interview"
+  },
+  "Trier University": {
+   "moi": "no",
+   "note": "Trier confirmed (Data Science examination committee): MOI not accepted university-wide, only a proper language certificate; apply on Trier's own portal, not uni-assist"
+  }
+ }
+}
