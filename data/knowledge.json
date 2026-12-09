@@ -241,7 +241,43 @@
    "note": "University of Münster runs two Data Science masters. This record is the part-time professional one."
   },
   "1633": {
-   "act": "HPI application form asks non-EU applicants for GRE scores: confirm before applying"
+   "moi": "maybe",
+   "e1": 180,
+   "reqs": [
+    [
+     [
+      "tcs"
+     ],
+     14,
+     "algorithms, data structures and theoretical informatics"
+    ],
+    [
+     [
+      "prog",
+      "se"
+     ],
+     15,
+     "software development and programming languages"
+    ],
+    [
+     [
+      "math",
+      "stat",
+      "tcs"
+     ],
+     15,
+     "discrete structures and logic, analysis, linear algebra and stochastics"
+    ],
+    [
+     [
+      "sys"
+     ],
+     10,
+     "technical computer science, for example operating systems, computer architecture or distributed systems"
+    ]
+   ],
+   "act": "English must be at C1, evidenced by one of the certificates listed in the university's general admission regulations; another certificate can be recognised if it shows C1 and communication skills fit for studying in English. A plain MOI letter is not named there, so ask the Digital Engineering faculty before you count on it. The first degree must have a major in informatics, computer science, IT systems engineering, data science or a related major, with at least 180 credit points. Entry is possible in both the winter and the summer semester.",
+   "note": "University of Potsdam / HPI Computer Science, from the subject-specific entrance and admissions regulations of 7 February 2024 in the reading version of 17 February 2025 (English translation), Section 3."
   },
   "1670": {
    "moi": "yes",
@@ -354,8 +390,9 @@
    "expyears": 1
   },
   "259": {
-   "note": "FAU Computational and Applied Mathematics: an MOI certificate is sufficient; no GRE; Summer 2027 is possible with deadline 15 January 2027. Maths-heavy programme",
    "moi": "yes",
+   "e1": 140,
+   "mg": 3.0,
    "dls": [
     [
      "s",
@@ -370,7 +407,23 @@
      7
     ]
    ],
-   "act": "Some fundamental lectures run in winter only, so a summer start is less straightforward."
+   "reqs": [
+    [
+     [
+      "math",
+      "stat"
+     ],
+     45,
+     "mathematical content in the bachelor"
+    ],
+    [
+     null,
+     0,
+     "Qualification assessment: a related-field degree can be sent to an online oral exam covering functional analysis or differential equations, numerics or optimization, and mathematical discussion in English (held over Zoom, with an online pretest to get a slot)"
+    ]
+   ],
+   "act": "The overall grade must convert to 3.0 or better on the German scale; worse than 3.0 is not sufficient. English is B2, and it is waived outright if your bachelor was taught in English, so an MOI certificate covers it. The Faculty of Sciences also sets a minimum of 140 ECTS earned before you apply.",
+   "note": "FAU Computational and Applied Mathematics, from the department's own admission page and FAU's faculty minimum-ECTS table, plus the email confirmation from Prof. Dr. Serge Kraeutle (7 December 2026) that an MOI certificate is sufficient."
   },
   "127": {
    "note": "TU Chemnitz Information and Communication Systems: MOI usually accepted if the degree was fully in English; no GRE, APS needed; Summer 2027 open via uni-assist until 15 January 2027 with no special approval | From the faculty's own programme page and flyer: a vocationally-qualifying bachelor in electrical engineering and information technology, or an equivalent programme in content; studies usually start in the winter semester.",
@@ -898,6 +951,62 @@
    ],
    "act": "TOEFL or IELTS is required. No GRE or GMAT, though the office says a score can help. Apply through uni-assist.",
    "note": "Bauhaus-Universitaet Weimar Computer Science for Digital Media, confirmed by International Admissions (Johanna Theuerkauf, 9 December 2026): MOI is not accepted. Summer 2027 is still open, with a uni-assist deadline of 15 January 2027."
+  },
+  "651": {
+   "moi": "maybe",
+   "mg": 2.5,
+   "sc": [
+    [
+     "mathcsai",
+     30
+    ]
+   ],
+   "reqs": [
+    [
+     [
+      "math",
+      "stat"
+     ],
+     10,
+     "mathematics or statistics, as part of the 30"
+    ],
+    [
+     [
+      "tcs",
+      "prog",
+      "ai",
+      "data",
+      "sys",
+      "se"
+     ],
+     10,
+     "computer science, as part of the 30"
+    ]
+   ],
+   "act": "30 ECTS across mathematics/statistics and computer science together, with at least 10 ECTS from each of the two fields, and a bachelor grade of 2.5 or better. English is proved by school certificates, TOEFL, Cambridge ESOL or other evidence, which the programme does not define further, so ask the programme whether an MOI letter counts before you rely on it. Enrolment is open each summer and winter term.",
+   "note": "Kiel UAS Data Science, from the programme's own English requirements page and Section 7 of the Data Science examination regulations. MOI not explicitly confirmed."
+  },
+  "650": {
+   "moi": "maybe",
+   "e1": 180,
+   "reqs": [
+    [
+     [
+      "math",
+      "stat",
+      "tcs",
+      "prog",
+      "ai",
+      "data",
+      "sys",
+      "se"
+     ],
+     120,
+     "computer-science core competencies: mathematics, IT, algorithms and data structures, programming and databases, software engineering, networks and project management"
+    ]
+   ],
+   "act": "A bachelor of at least 180 ECTS, of which about 120 ECTS must be computer-science core competencies. Their master is only 90 ECTS, so a 180-ECTS bachelor leaves you 30 ECTS short of the 300 Europe expects; the programme lets you earn those 30 ECTS at Kiel during the master, so it is not a reason to be rejected. English proof is not spelled out, so ask before relying on an MOI letter.",
+   "note": "Kiel UAS Computer Science, from the programme's own master FAQ. MOI not explicitly confirmed."
   }
  },
  "UNI_MOI": {
