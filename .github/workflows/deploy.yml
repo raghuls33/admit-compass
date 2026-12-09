@@ -1,0 +1,45 @@
+name: Validate and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every data file parses
+        run: python3 -c "import json,glob; [json.load(open(f)) for f in glob.glob('data/*.json')]"
+      - name: Check the rule set is sane
+        run: python3 scripts/rules.py validate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check the JavaScript parses
+        run: node --check ml.js && node --check consts.js && node --check rules.js && node --check db.js && node --check config.js
+
+  deploy:
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - id: deployment
+        uses: actions/deploy-pages@v4
