@@ -19,7 +19,7 @@
 :root{--bg:#eaf1f7;--ink:#0d1b2a;--mut:#43566b;--acc:#0a6fbf;--acc2:#6d3fd6;--needle:#b45309;--ok:#12794a;--warn:#9a5b00;--bad:#b3261e;--glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.82);--gb:rgba(255,255,255,.75);--line:rgba(13,27,42,.14);--soft:rgba(13,27,42,.07);--shadow:0 10px 36px rgba(31,64,104,.16);--m1:rgba(34,211,238,.35);--m2:rgba(139,92,246,.30);--m3:rgba(52,211,153,.28);--disp:'Fira Sans',system-ui,sans-serif;--body:'Fira Sans',system-ui,sans-serif;--mono:'Fira Code',ui-monospace,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070d1a;--ink:#eaf2ff;--mut:#a3b5cf;--acc:#4cd7f6;--acc2:#a78bfa;--needle:#ffb454;--ok:#4be09a;--warn:#ffc266;--bad:#ff8a80;--glass:rgba(18,30,56,.55);--glass2:rgba(24,38,70,.78);--gb:rgba(255,255,255,.16);--line:rgba(255,255,255,.14);--soft:rgba(255,255,255,.07);--shadow:0 12px 40px rgba(0,0,0,.45);--m1:rgba(34,211,238,.26);--m2:rgba(139,92,246,.30);--m3:rgba(16,185,129,.20);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#070d1a;--ink:#eaf2ff;--mut:#a3b5cf;--acc:#4cd7f6;--acc2:#a78bfa;--needle:#ffb454;--ok:#4be09a;--warn:#ffc266;--bad:#ff8a80;--glass:rgba(18,30,56,.55);--glass2:rgba(24,38,70,.78);--gb:rgba(255,255,255,.16);--line:rgba(255,255,255,.14);--soft:rgba(255,255,255,.07);--shadow:0 12px 40px rgba(0,0,0,.45);--m1:rgba(34,211,238,.26);--m2:rgba(139,92,246,.30);--m3:rgba(16,185,129,.20);color-scheme:dark}
-*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);min-height:100%;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 40% at 15% 20%,var(--m1),transparent 70%),radial-gradient(38% 38% at 85% 15%,var(--m2),transparent 70%),radial-gradient(45% 45% at 70% 90%,var(--m3),transparent 70%);animation:drift 28s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(3%,-3%,0) rotate(6deg) scale(1.08)}}
@@ -172,7 +172,10 @@ footer{max-width:1120px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-
 </section>
 
 <section class="panel" id="p-profile"><h2>Your profile</h2><p class="lead">Grade, credits, English and test status. Everything stays in your browser until you choose to report an outcome.</p><div id="exBanner"></div>
-<div class="card"><div class="grid" id="pform"></div><div class="sec"><h3>Subjects you want to study</h3><div class="chips" id="goals"></div></div><p class="mut" id="calc"></p></div></section>
+<div class="card"><div class="grid" id="pform"></div><div class="sec"><h3>Subjects you want to study</h3><div class="chips" id="goals"></div></div><p class="mut" id="calc"></p></div>
+<section class="sec" aria-labelledby="sy"><h2 id="sy">Move your data to another device</h2><p class="lead">There is no account and no password. Everything you enter stays in this browser. To carry it to your phone or another computer, copy the code below and paste it there.</p>
+<div class="card"><div class="row"><button class="btn pri" id="syncOut" type="button">Copy my code</button><button class="btn" id="syncIn" type="button">Paste a code</button><button class="btn" id="syncWipe" type="button">Erase my data</button></div>
+<label for="syncBox" style="margin-top:12px">Sync code<textarea id="syncBox" rows="3" spellcheck="false" placeholder="Press Copy my code, or paste a code here and press Paste a code."></textarea></label><p class="mini" id="syncMsg"></p></div></section></section>
 
 <section class="panel" id="p-syllabus"><h2>Syllabus mapper</h2><p class="lead">Paste one course per line with its credits. A Naive Bayes text classifier assigns each course to a subject area and converts credits to ECTS. Correct a wrong label and the classifier learns from it.</p>
 <div class="card"><label for="syl">Courses, one per line: name, credits</label><textarea id="syl" rows="9" spellcheck="false"></textarea>
@@ -193,6 +196,12 @@ footer{max-width:1120px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-
 <script>
 'use strict';
 const DP=(window.AC_CONFIG&&window.AC_CONFIG.dataPath)||'';
+/* Your list. No account: a random id identifies this browser, and the sync code on the
+   Profile page moves everything to another device. Nothing here needs a password. */
+const STATES=[['shortlist','Shortlisted'],['applied','Applied'],['admitted','Admitted'],['waitlist','Waitlisted'],['rejected','Rejected']];
+const STATE_NAME=Object.fromEntries(STATES);
+const OUTCOME_STATES=['admitted','waitlist','rejected'];
+let TRACK={};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let KNOWN={},UNI_MOI={},DATA=[],EXTRA=[],GER=null,gshown=25,P=null,SYL=[],NB=null,TF=null,PDOC=[],ENS=null,MU=null,METR=null,OUT=[],EV=[],seg='ready',shown=30,sylText='',db=null;
 const BLANK={country:'IN',field:'aids',scale:'cgpa10',grade:'',pass:5,years:4,ects:240,exp:0,moi:true,ielts:'',toefl:'',ger:0,gre:false,dmat:false,aps:'done',intake:'s',fee:99999,goals:[0,1],ex:false};
@@ -277,7 +286,14 @@ const CONF={verified:' <span class="pill ready" title="Entry rules confirmed by 
  missing:' <span class="pill action" title="The listing names credit rules the engine did not capture">rules not captured</span>',
  none:''};
 const SEGS=[['ready','Ready to apply'],['action','Needs an action'],['blocked','Blocked by a rule'],['closed','Deadline passed']];
+const SEG_NAME=Object.fromEntries(SEGS.concat([['mine','On your list']]));
 const inFilter=e=>e.pass||$('#showAll').checked;
+function renderTiles(){
+  const n=s=>EV.filter(e=>e.st===s&&inFilter(e)).length;
+  const mine=Object.keys(TRACK).length;
+  $('#tiles').innerHTML=SEGS.map(([k,l])=>`<button class="tile" type="button" data-s="${k}" aria-pressed="${seg===k}"><b>${n(k)}</b><span>${l}</span></button>`).join('')
+    +`<button class="tile" type="button" data-s="mine" aria-pressed="${seg==='mine'}"><b>${mine}</b><span>On your list</span></button>`;
+}
 function renderMatches(){
   const n=s=>EV.filter(e=>e.st===s&&inFilter(e)).length;
   const moiN=EV.filter(e=>e.moi==='yes'&&inFilter(e)).length,moiAll=DATA.filter(x=>moiVerdict(x)==='yes').length;
@@ -285,22 +301,26 @@ function renderMatches(){
    +`<div class="banner"><b>${moiAll} programmes are confirmed to accept an MOI certificate</b> across the ${DATA.length.toLocaleString()} English-taught programmes scored here. ${moiN} of them match your goals, intake and fee limit, which is what the groups below count. Widen your goal subjects or set the intake to Either to see more.</div>`
    +`<div class="banner"><b>How far to trust the rules.</b> Each programme carries a badge: <span class="pill ready">rules verified</span> means a university confirmed them, <span class="pill action">rules incomplete</span> or <span class="pill action">rules not captured</span> means its own page names credit requirements this engine has not read yet, and <span class="pill closed">rules from the listing</span> means they were parsed from listing text. Only ${EV.filter(e=>e.conf==='verified').length?'a handful':'a handful'} of ${DATA.length.toLocaleString()} are verified so far, so treat a verdict as a shortlist, not a decision.</div>`
    +(!SYL.length?'<div class="banner">No syllabus yet: subject-credit rules show as actions and the similarity feature is neutral. Map your syllabus for sharper chances.</div>':'');
-  $('#tiles').innerHTML=SEGS.map(([k,l])=>`<button class="tile" type="button" data-s="${k}" aria-pressed="${seg===k}"><b>${n(k)}</b><span>${l}</span></button>`).join('');
+  renderTiles();
   const q=$('#q').value.trim().toLowerCase(),so=$('#sort').value;
   const mo=$('#moiOnly').checked,hit=e=>!q||(e.x.p+' '+e.x.u+' '+e.x.c).toLowerCase().includes(q);
-  let L=EV.filter(e=>e.st===seg&&inFilter(e)&&(!mo||e.moi==='yes')&&hit(e));
+  let L=seg==='mine'
+    ? EV.filter(e=>TRACK[e.x.id]&&(!mo||e.moi==='yes')&&hit(e))
+    : EV.filter(e=>e.st===seg&&inFilter(e)&&(!mo||e.moi==='yes')&&hit(e));
   // tell the user where the rest of their search went
-  const all=EV.filter(hit),shownHere=all.filter(e=>e.st===seg&&inFilter(e)).length;
+  const all=EV.filter(hit),shownHere=L.length;
   const elsewhere=SEGS.filter(s=>s[0]!==seg).map(s=>[s[1],all.filter(e=>e.st===s[0]&&inFilter(e)).length]).filter(r=>r[1]);
   const hidden=all.filter(e=>!e.pass);
   const reasons=[...new Set(hidden.flatMap(e=>e.why))];
   $('#where').innerHTML=!q?'':`<div class="banner"><b>${all.length} programme${all.length===1?'':'s'} match "${esc(q)}"</b> in the catalogue of ${DATA.length.toLocaleString()}. ${shownHere} ${shownHere===1?'is':'are'} in this group${elsewhere.length?', and '+elsewhere.map(r=>`${r[1]} in ${r[0].toLowerCase()}`).join(', '):''}.${hidden.length&&!$('#showAll').checked?` ${hidden.length} ${hidden.length===1?'is':'are'} hidden by your ${reasons.join(' and ')} — tick Show all to see ${hidden.length===1?'it':'them'}.`:''}</div>`;
   L.sort(so==='p'?(a,b)=>b.p-a.p:so==='u'?(a,b)=>a.x.u.localeCompare(b.x.u):(a,b)=>(a.x.fee??9e9)-(b.x.fee??9e9));
-  $('#list').innerHTML=L.slice(0,shown).map(card).join('')||'<p class="mut">No programmes in this group. Try another group or broaden your goals.</p>';
-  $('#more').hidden=L.length<=shown;$('#more').textContent=`Show more (${L.length-shown} left)`;
+  $('#list').innerHTML=L.slice(0,shown).map(card).join('')
+    ||(seg==='mine'?'<p class="mut">Nothing on your list yet. Open any programme and set a status: shortlisted, applied, admitted, waitlisted or rejected. It stays on this device, and the sync code on the Profile page moves it to another one.</p>'
+      :'<p class="mut">No programmes in this group. Try another group or broaden your goals.</p>');
+  const left=Math.max(0,L.length-shown);$('#more').hidden=left===0;$('#more').textContent=`Show more (${left} left)`;
 }
 function card(e){const x=e.x,pc=Math.round(e.p*100),top=e.C.find(c=>c[0]==='bad')||e.C.find(c=>c[0]==='act');
-  return`<details class="pg" data-i="${e.i}"><summary><div><h3>${esc(x.p)}</h3><div class="sub">${esc(x.u)} · ${esc(x.c)} · ${x.fee===0?'no tuition':x.fee?x.fee+' EUR per semester':x.priv?'private':'tuition unknown'}</div><div class="sub"><span class="pill ${e.st}">${SEGS.find(s=>s[0]===e.st)[1]}</span>${e.pass?'':' <span class="pill closed">outside your '+esc(e.why.join(' and '))+'</span>'}${e.moi==='yes'?' <span class="pill ready">MOI accepted</span>':e.moi==='no'?' <span class="pill blocked">MOI refused</span>':''}${CONF[e.conf]} ${top?esc(top[1]):''}</div></div>
+  return`<details class="pg" data-i="${e.i}"><summary><div><h3>${esc(x.p)}</h3><div class="sub">${esc(x.u)} · ${esc(x.c)} · ${x.fee===0?'no tuition':x.fee?x.fee+' EUR per semester':x.priv?'private':'tuition unknown'}</div><div class="sub"><span class="pill ${e.st}">${SEG_NAME[e.st]}</span>${e.pass?'':' <span class="pill closed">outside your '+esc(e.why.join(' and '))+'</span>'}${TRACK[x.id]?' <span class="pill '+(TRACK[x.id]==='rejected'?'blocked':TRACK[x.id]==='admitted'?'ready':'action')+'">'+esc(STATE_NAME[TRACK[x.id]])+'</span>':''}${e.moi==='yes'?' <span class="pill ready">MOI accepted</span>':e.moi==='no'?' <span class="pill blocked">MOI refused</span>':''}${CONF[e.conf]} ${top?esc(top[1]):''}</div></div>
   <div class="chance"><b>${pc}%</b><small>${BAND(e.p)} · ${Math.round(e.lo*100)}–${Math.round(e.hi*100)}%</small><div class="range"><i style="left:${e.lo*100}%;width:${Math.max(1,(e.hi-e.lo)*100)}%"></i><u style="left:calc(${e.p*100}% - 1px)"></u></div></div></summary><div class="det" data-det></div></details>`}
 function detail(el){
   if(el.dataset.done)return;el.dataset.done=1;const e=EV.find(v=>v.i===+el.closest('.pg').dataset.i);if(!e)return;const x=e.x;
@@ -311,15 +331,27 @@ function detail(el){
   el.innerHTML=`<div><h3>Rule checks</h3><ul class="ck">${e.C.map(c=>`<li class="${c[0]}"><b>${IC[c[0]]}</b><span>${esc(c[1])}</span></li>`).join('')}</ul></div>
   <div><h3>Why the model says ${Math.round(e.p*100)}%</h3><p class="mini">Each bar shows how a feature moves your odds against an average applicant. Range: 80% of 15 models fall between ${Math.round(e.pr.lo*100)}% and ${Math.round(e.pr.hi*100)}%.</p><div class="bars">${contrib.map(([n,v])=>`<div class="brow"><span>${esc(n)}</span><div class="track"><div class="fill${v<0?' n':''}" style="width:${Math.abs(v)/mxc*100}%"></div></div><span class="num">${v>0?'+':''}${v.toFixed(2)}</span></div>`).join('')}</div>
   <h3 style="margin-top:14px">Similar programmes</h3><ul class="ck">${sim.map(([j,s])=>`<li class="info"><b>·</b><span>${esc(DATA[j].p)}, ${esc(DATA[j].u)} <span class="mut">(${Math.round(s*100)}% similar)</span></span></li>`).join('')}</ul>
-  <h3 style="margin-top:14px">Applied here?</h3><p class="mini">Report your result without your name. It retrains the model for everyone.</p><div class="row" data-rep="${x.id}"><button class="btn" data-r="admitted" type="button">Admitted</button><button class="btn" data-r="rejected" type="button">Rejected</button><button class="btn" data-r="waitlist" type="button">Waitlisted</button></div></div>`;
+  <h3 style="margin-top:14px">Your status here</h3><p class="mini">Kept on this device, with no account. A result also goes to the shared database without your name, and retrains the model for everyone.</p>
+  <div class="chips" data-track="${x.id}">${STATES.map(([k,n])=>`<button type="button" class="chip" data-s="${k}" aria-pressed="${TRACK[x.id]===k}">${esc(n)}</button>`).join('')}</div>
+  <p class="mini" data-msg="${x.id}"></p></div>`;
 }
 $('#list').addEventListener('toggle',ev=>{if(ev.target.open)detail(ev.target.querySelector('[data-det]'))},true);
-$('#list').addEventListener('click',async ev=>{const b=ev.target.closest('[data-r]');if(!b)return;const id=+b.parentElement.dataset.rep,e=EV.find(v=>v.x.id===id);if(!e)return;
-  const rec={pid:id,r:b.dataset.r,x:e.vec.map(v=>+(+v).toFixed(4)),p:+e.p.toFixed(3),ts:Date.now()};
-  OUT.push(rec);
-  const shared=await ACDB.add('outcomes',rec);
-  b.parentElement.innerHTML=`<span class="mini">Thanks. Recorded${shared?' and shared with everyone':' on this device'}. Retraining…</span>`;
-  setTimeout(()=>{trainModel();run()},50)});
+$('#list').addEventListener('click',async ev=>{
+  const b=ev.target.closest('[data-s]');if(!b||!b.closest('[data-track]'))return;
+  const id=+b.closest('[data-track]').dataset.track,e=EV.find(v=>v.x.id===id);if(!e)return;
+  const was=TRACK[id],now=b.dataset.s===was?null:b.dataset.s;
+  if(now)TRACK[id]=now;else delete TRACK[id];
+  store.set('ac.track',TRACK);
+  b.closest('[data-track]').querySelectorAll('[data-s]').forEach(c=>c.setAttribute('aria-pressed',TRACK[id]===c.dataset.s));
+  const msg=document.querySelector(`[data-msg="${id}"]`);
+  if(now&&OUTCOME_STATES.includes(now)){
+    const rec={pid:id,r:now==='waitlist'?'waitlist':now,x:e.vec.map(v=>+(+v).toFixed(4)),p:+e.p.toFixed(3),ts:Date.now()};
+    OUT.push(rec);
+    const shared=await ACDB.add('outcomes',rec);
+    if(msg)msg.textContent=shared?'Saved, and shared with everyone. Retraining…':'Saved on this device. Retraining…';
+    setTimeout(()=>{trainModel();renderMatches();renderLab()},50);
+  } else if(msg) msg.textContent=now?`Saved as ${STATE_NAME[now].toLowerCase()}.`:'Cleared.';
+  renderTiles();});
 $('#tiles').addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(!t)return;seg=t.dataset.s;shown=30;renderMatches()});
 $('#q').addEventListener('input',()=>{shown=30;renderMatches()});$('#moiOnly').addEventListener('change',()=>{shown=30;renderMatches()});$('#showAll').addEventListener('change',()=>{shown=30;renderMatches()});$('#sort').addEventListener('change',renderMatches);$('#more').addEventListener('click',()=>{shown+=30;renderMatches()});
 
@@ -340,6 +372,17 @@ function renderLab(){
   <div class="card sec"><h3>How it works</h3><ol class="mini" style="margin:0;padding-left:18px;display:grid;gap:6px"><li><b>Rules first.</b> Hard gates (minimum grade, ECTS, GRE, English proof, subject credits, deadline) decide whether you are blocked. They are deterministic and each one shows its reason.</li><li><b>Subject mapping.</b> A multinomial Naive Bayes model with bigram features labels each course. Your corrections are learned with extra weight.</li><li><b>Similarity.</b> TF-IDF vectors compare your syllabus with each programme description. The percentile rank feeds the model.</li><li><b>Chance.</b> A bootstrap ensemble of 15 logistic regressions, trained by Adam with L2 regularisation, scores eleven features. The 10th and 90th percentile of the ensemble gives the range.</li><li><b>Learning.</b> Until real outcomes exist the models train on ${m.nSyn.toLocaleString()} simulated applicants drawn from an expert prior. Each reported outcome counts as 15 simulated ones, so the model drifts toward reality as reports arrive.</li></ol><p class="mini warn">Honest limit: with no real outcomes yet, the AUC measures how well the model recovers the prior, not real committees. Treat chances as a ranking aid.</p></div>`;
 }
 
+/* ---------- carrying a visitor's data between devices, with no account ---------- */
+function syncPack(){return btoa(unescape(encodeURIComponent(JSON.stringify({v:1,p:P,syl:$('#syl').value,cr:$('#crTot').value,track:TRACK,fix:fixes()}))))}
+function syncApply(code){
+  const o=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+  if(!o||o.v!==1)throw new Error('not a sync code');
+  P=Object.assign({},BLANK,o.p||{});P.ex=false;store.set('ac.p',P);
+  TRACK=o.track||{};store.set('ac.track',TRACK);
+  if(o.fix&&o.fix.length)store.set('ac.nb2',{fix:o.fix});
+  if(o.syl){store.set('ac.syl',{t:o.syl,cr:o.cr||''});$('#syl').value=o.syl;if(o.cr)$('#crTot').value=o.cr;}
+  NB=newNB();SYL=mapCourses($('#syl').value);fillForm();renderSyl();run();
+}
 /* ---------- German-taught catalogue (search only, no scoring) ---------- */
 async function loadGer(){
   $('#gerBtn').textContent='Loading…';
@@ -353,7 +396,7 @@ function renderGer(){
   if(!GER)return;const q=$('#gq').value.trim().toLowerCase();
   const L=GER.rows.filter(r=>!q||(r[0]+' '+r[1]+' '+r[2]).toLowerCase().includes(q));
   $('#gerList').innerHTML=L.slice(0,gshown).map(r=>`<details class="pg"><summary><div><h3>${esc(r[0])}</h3><div class="sub">${esc(r[1])} · ${esc(r[2])} · ${esc(r[3])}</div><div class="sub"><span class="pill closed">Taught in German</span> ${esc(r[5]||'')}</div></div><div class="chance"><small>no chance<br>estimate</small></div></summary><div class="det"><div><h3>What the listing says</h3><ul class="ck"><li class="info"><b>·</b><span>Duration: ${esc(r[6]||'not stated')}</span></li><li class="info"><b>·</b><span>Deadline: ${esc(r[7]||'not stated')}</span></li><li class="info"><b>·</b><span>German level required: ${esc(r[8]||'not stated')}</span></li><li class="act"><b>!</b><span>Entry rules are not verified for German-taught programmes, so no admission chance is shown.</span></li>${r[9]?`<li class="info"><b>·</b><span><a href="${esc(r[9])}" target="_blank" rel="noopener">Official listing</a></span></li>`:''}</ul></div></div></details>`).join('')||'<p class="mut">No programme matches that search.</p>';
-  $('#gerMore').hidden=L.length<=gshown;$('#gerMore').textContent=`Show more (${L.length-gshown} left)`;
+  const gleft=Math.max(0,L.length-gshown);$('#gerMore').hidden=gleft===0;$('#gerMore').textContent=`Show more (${gleft} left)`;
 }
 /* ---------- report a missing programme ---------- */
 async function reportMissing(){
@@ -372,11 +415,19 @@ async function init(){
   try{const PARTS=3;
     const got=await Promise.all([...Array.from({length:PARTS},(_,i)=>fetch(DP+`english-${i+1}.json`)),fetch(DP+'knowledge.json'),fetch(DP+'extra.json')].map(p=>p.then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})));
     DATA=got.slice(0,PARTS).flat();const k=got[PARTS];KNOWN=k.KNOWN;UNI_MOI=k.UNI_MOI;EXTRA=got[PARTS+1];DATA=DATA.concat(EXTRA)}catch(e){$('#list').innerHTML='<p class="warn">Could not load the programme data. Reload the page.</p>';return}
-  const sp=store.get('ac.p');P=Object.assign({},BLANK,sp||{grade:8.0,ex:true});OUT=[];
+  const sp=store.get('ac.p');P=Object.assign({},BLANK,sp||{grade:8.0,ex:true});OUT=[];TRACK=store.get('ac.track')||{};
   NB=newNB();PDOC=DATA.map(x=>[x.p,x.p,x.sub,x.tags.join(' '),(x.req||'').slice(0,700)].join(' '));TF=new ML.TfIdf(PDOC);
   buildForm();const ss=store.get('ac.syl');sylText=ss?ss.t:EXAMPLE_SYLLABUS;$('#syl').value=sylText;if(ss&&ss.cr)$('#crTot').value=ss.cr;$('#ectsTot').value=P.ects;
   $('#ectsTot').addEventListener('input',e=>{P.ects=+e.target.value||240;$('#f_ects').value=P.ects;changed();renderSyl()});
   $('#gerBtn').addEventListener('click',loadGer);$('#mBtn').addEventListener('click',reportMissing);
+  $('#syncOut').addEventListener('click',async()=>{const c=syncPack();$('#syncBox').value=c;
+    let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){}
+    $('#syncMsg').textContent=ok?'Copied. Paste it on the other device and press Paste a code.':'Select the code above and copy it, then paste it on the other device.';});
+  $('#syncIn').addEventListener('click',()=>{try{syncApply($('#syncBox').value);$('#syncMsg').textContent='Loaded. Your profile, syllabus and list are now on this device.';}
+    catch(e){$('#syncMsg').textContent='That code could not be read. Copy the whole thing, with nothing left out.';}});
+  $('#syncWipe').addEventListener('click',()=>{['ac.p','ac.track','ac.syl','ac.nb2'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+    TRACK={};P=Object.assign({},BLANK,{grade:8.0,ex:true});NB=newNB();$('#syl').value=EXAMPLE_SYLLABUS;SYL=mapCourses(EXAMPLE_SYLLABUS);
+    fillForm();renderSyl();run();$('#syncMsg').textContent='Erased. This browser is back to the example profile.';});
   $('#mapBtn').addEventListener('click',doMap);$('#exBtn').addEventListener('click',()=>{$('#syl').value=EXAMPLE_SYLLABUS;doMap()});
   $('#fileIn').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('#syl').value=await f.text();doMap()});
   SYL=mapCourses(sylText);route();renderSyl();
