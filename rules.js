@@ -130,7 +130,7 @@ function evaluate(x, ctx) {
   /* K.reqs holds a university's full published list: [[areas|null, minECTS, label]].
      areas null means the areas here cannot separate it, so it is shown as a check rather than scored. */
   for (const [areas, n, label] of (K.reqs || [])) {
-    if (!areas) { C.push(['act', `Check: ${label} — at least ${n} ECTS`]); continue; }
+    if (!areas) { C.push(['act', n > 0 ? `Check: ${label} — at least ${n} ECTS` : `Check: ${label}`]); continue; }
     if (!haveSyl) { C.push(['act', `Needs ${n} ECTS in ${label}: map your syllabus to check`]); continue; }
     const have = Math.round(areas.reduce((s, k) => s + (AE[k] || 0), 0));
     covs.push(Math.min(1, have / n));
@@ -148,7 +148,9 @@ function evaluate(x, ctx) {
   else if (hasMin) C.push(g <= mg ? ['ok', `Grade ${g.toFixed(1)} meets minimum ${mg.toFixed(1)}`] : ['bad', `Grade ${g.toFixed(1)} is below minimum ${mg.toFixed(1)}`]);
   else C.push(['info', `No minimum grade stated (typical cut-off about ${mg.toFixed(1)})`]);
   const ue = +P.ects || 180;
-  if (x.e1) { if (ue >= x.e1) C.push(['ok', `${ue} ECTS meets ${x.e1}`]); else if (x.e2 && ue >= x.e2) C.push(['act', `${ue} ECTS: accepted only with extra credits (asks ${x.e1})`]); else C.push(['bad', `${ue} ECTS is below the ${x.e1} required`]); }
+  /* A confirmed total-credit gate overrides the listing's. */
+  const E1 = K.e1 !== undefined ? K.e1 : x.e1, E2 = K.e2 !== undefined ? K.e2 : x.e2;
+  if (E1) { if (ue >= E1) C.push(['ok', `${ue} ECTS meets ${E1}`]); else if (E2 && ue >= E2) C.push(['act', `${ue} ECTS: accepted only with extra credits (asks ${E1})`]); else C.push(['bad', `${ue} ECTS is below the ${E1} required`]); }
   let engOk = 0;
   if (/English/.test(x.lang)) {
     const lv = engLevel(), need = CEF[x.cefr] ?? 4, i = +P.ielts, t = +P.toefl;
@@ -197,7 +199,7 @@ function evaluate(x, ctx) {
   const core = (/AI|Data|Computer/.test(x.tags.join(' '))) ? Math.min(1, (AE.tcs + AE.prog + AE.ai + AE.data) / 60) : (/Electrical|Robotics/.test(x.tags.join(' '))) ? Math.min(1, (AE.elec + AE.math) / 50) : 0.6;
   const subj = !haveSyl ? 0.5 : covs.length ? covs.reduce((a, b) => a + b, 0) / covs.length : core;
   const fx = {
-    gm: g == null ? 0 : Math.max(-1.5, Math.min(1.5, mg - g)), subj, ects: Math.max(-0.5, Math.min(0.3, ue / (x.e1 || 180) - 1)),
+    gm: g == null ? 0 : Math.max(-1.5, Math.min(1.5, mg - g)), subj, ects: Math.max(-0.5, Math.min(0.3, ue / (E1 || 180) - 1)),
     exp: er ? Math.max(-2, Math.min(1, P.exp - er)) : 0.3 * Math.min(1, P.exp), eng: engOk, t1: x.t === 1 ? 1 : 0, t3: x.t === 3 ? 1 : 0,
     fit: fit === 'fit' ? 1 : fit === 'rel' ? 0.4 : 0, gre: greMiss
   };
