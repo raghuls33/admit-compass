@@ -213,23 +213,31 @@
    "act": "Needs at least 60 ECTS in data science, computer science, maths or statistics. All international applicants sit an online aptitude test."
   },
   "1460": {
-   "moi": "yes",
-   "note": "Göttingen FAQ: a degree taught exclusively in English is sufficient proof of C1 | Göttingen Applied Data Science: an English-taught degree is accepted as proof; no uni-assist, no GRE and no APS needed; both intakes run, with 1 November for the summer semester and 1 May for the winter semester",
-   "dls": [
+   "moi": "maybe",
+   "e1": 180,
+   "mg": null,
+   "reqs": [
     [
-     "s",
-     "all",
-     1,
-     11
+     [
+      "math",
+      "stat",
+      "tcs",
+      "prog",
+      "ai",
+      "data",
+      "se"
+     ],
+     60,
+     "foundational methods of data science: data science, computer science, mathematics or statistics"
     ],
     [
-     "w",
-     "all",
-     1,
-     5
+     null,
+     0,
+     "Selection is by rank, not by a threshold: there is no minimum GPA, but your overall score has to place you among the best-ranked applicants"
     ]
    ],
-   "act": "Needs at least 60 ECTS in data science, computer science, maths or statistics. All international applicants sit an online aptitude test in maths, statistics and computer science; the dMAT Data Science is strongly encouraged."
+   "act": "A bachelor of at least 180 ECTS with at least 60 ECTS in data science, computer science, mathematics or statistics. If your degree has not been awarded yet you can apply with 135 ECTS. Do not use uni-assist: Goettingen runs its own online form, which opens about a month before the deadline. No GRE, no recommendation letters, and no APS for the application itself. The dMAT with the Data Science subject module can add points in the selection; the dMAT General Academic Module is not accepted, so do not submit it. Both semesters are possible, though they recommend starting in winter.",
+   "note": "Goettingen Applied Data Science, from the programme's access-requirements page and the faculty's master-application FAQ. The binding text is the Regulations on Admission Requirements and Admission."
   },
   "1541": {
    "moi": "yes",
@@ -1007,6 +1015,76 @@
    ],
    "act": "A bachelor of at least 180 ECTS, of which about 120 ECTS must be computer-science core competencies. Their master is only 90 ECTS, so a 180-ECTS bachelor leaves you 30 ECTS short of the 300 Europe expects; the programme lets you earn those 30 ECTS at Kiel during the master, so it is not a reason to be rejected. English proof is not spelled out, so ask before relying on an MOI letter.",
    "note": "Kiel UAS Computer Science, from the programme's own master FAQ. MOI not explicitly confirmed."
+  },
+  "660": {
+   "moi": "maybe",
+   "gl": null,
+   "dls": [
+    [
+     "w",
+     "non-EU",
+     31,
+     5
+    ],
+    [
+     "s",
+     "non-EU",
+     30,
+     11
+    ],
+    [
+     "w",
+     "EU",
+     15,
+     7
+    ],
+    [
+     "s",
+     "EU",
+     15,
+     1
+    ]
+   ],
+   "reqs": [
+    [
+     [
+      "math",
+      "stat"
+     ],
+     15,
+     "mathematics"
+    ],
+    [
+     [
+      "tcs"
+     ],
+     10,
+     "theoretical computer science"
+    ],
+    [
+     [
+      "prog",
+      "data",
+      "sys",
+      "se"
+     ],
+     20,
+     "fundamentals of computer science"
+    ],
+    [
+     [
+      "ai",
+      "data",
+      "se",
+      "sys",
+      "prog"
+     ],
+     20,
+     "advanced computer science"
+    ]
+   ],
+   "act": "65 ECTS across four separate areas, checked individually. If you are short, the selection committee can admit you on condition that you complete the missing modules within two semesters, and your enrolment lapses if the proof is not delivered within a year and the delay is your fault. On language: without a German school-leaving qualification or a German bachelor you normally need German at C1, but for Informatik English at C1 is accepted instead, evidenced by a certificate from the Leibniz Language Centre's accepted list. An MOI letter is not on that list, so ask the Language Centre before you count on it. The non-EU deadlines are strict: 30 November for the summer semester, 31 May for winter.",
+   "note": "Leibniz University Hannover Computer Science, from the Zugangsordnung published in the Verkuendungsblatt of 25 March 2024 (02/2024), Sections 2 to 4 and Annex 1."
   }
  },
  "UNI_MOI": {
