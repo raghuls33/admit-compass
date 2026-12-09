@@ -1,15 +1,15 @@
 /* Admit Compass runtime configuration.
-   Nothing here is secret: a Supabase anon key and a Firebase web key are public by design,
-   and access is controlled by the database's own row-level security rules, not by hiding the key.
-   Leave a block commented out and the site simply falls back to the next backend. */
+   Nothing here is secret. A Supabase publishable key is meant to sit in a browser:
+   access is controlled by the row-level security policies in data/schema.sql, which let
+   anyone insert and read the two report tables and let nobody update or delete.
+   Never put a Supabase secret key in this file; it bypasses those policies. */
 window.AC_CONFIG = {
-  // --- Option A: Supabase (simplest for a static site: plain REST, no SDK) ---
-  // supabase: {
-  //   url: 'https://YOUR-PROJECT.supabase.co',
-  //   anonKey: 'YOUR-ANON-KEY'
-  // },
+  supabase: {
+    url: 'https://ggrjzrwmlpixmusnejvl.supabase.co',
+    anonKey: 'sb_publishable_zt-T043-JUY230NLrCvAXA_jtOKqgqJ'
+  },
 
-  // --- Option B: Firebase Firestore REST ---
+  // --- Alternative backend: Firebase Firestore REST ---
   // firebase: {
   //   projectId: 'YOUR-PROJECT-ID',
   //   apiKey: 'YOUR-WEB-API-KEY'
