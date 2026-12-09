@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admit Compass | German Master's Admission Chance Calculator</title>
+<meta name="claude:search" content="Admit Compass is an admission chance calculator for international applicants to German master's programmes. You enter grades and paste a syllabus, a classifier maps courses to subject areas, then a trained model estimates your chance for 1,783 English-taught programmes with an uncertainty range. It uses a frosted-glass dark interface and has a model lab page showing accuracy and calibration.">
+<meta name="description" content="Estimate your admission chance for 1,783 English-taught master's programmes in Germany. Map your syllabus to ECTS, check MOI, GRE and deadlines, and see an AI-based chance range.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="keywords" content="German master's admission chance, MS in Germany, MOI certificate Germany, ECTS calculator, DAAD programmes, uni-assist, GRE Germany, Summer 2027 intake">
+<meta name="theme-color" content="#070d1a">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Admit Compass"><meta property="og:title" content="Admit Compass: German Master's Admission Chance Calculator"><meta property="og:description" content="Map your syllabus, check real entry rules and see your admission chance for 1,783 English-taught programmes in Germany.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Admit Compass | German Master's Admission Chance Calculator"><meta name="twitter:description" content="AI-assisted admission estimates for German master's programmes, with rules, deadlines and an uncertainty range.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Admit Compass","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"Admission chance calculator for English-taught master's programmes in Germany, with syllabus-to-ECTS mapping and an ensemble machine learning model.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"featureList":["Syllabus to ECTS mapping","Rule-based eligibility checks","Admission chance with uncertainty range","Deadline and intake checks"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is an MOI certificate and do German universities accept it?","acceptedAnswer":{"@type":"Answer","text":"A medium of instruction certificate states that your degree was taught in English. Some German programmes accept it instead of IELTS or TOEFL, many do not."}},{"@type":"Question","name":"Do I need the GRE for a German master's?","acceptedAnswer":{"@type":"Answer","text":"Only some programmes require it, often for applicants with a degree from outside the EU."}},{"@type":"Question","name":"How is the admission chance calculated?","acceptedAnswer":{"@type":"Answer","text":"An ensemble of 15 logistic regression models scores eleven features and the spread of the models gives the range."}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design plan (UI UX Pro Max: glassmorphism + real-time operations pattern): frosted panels over a drifting aurora mesh, cyan to violet accent, amber needle for chance values, Fira Sans body and Fira Code numerals. */
+:root{--bg:#eaf1f7;--ink:#0d1b2a;--mut:#43566b;--acc:#0a6fbf;--acc2:#6d3fd6;--needle:#b45309;--ok:#12794a;--warn:#9a5b00;--bad:#b3261e;--glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.82);--gb:rgba(255,255,255,.75);--line:rgba(13,27,42,.14);--soft:rgba(13,27,42,.07);--shadow:0 10px 36px rgba(31,64,104,.16);--m1:rgba(34,211,238,.35);--m2:rgba(139,92,246,.30);--m3:rgba(52,211,153,.28);--disp:'Fira Sans',system-ui,sans-serif;--body:'Fira Sans',system-ui,sans-serif;--mono:'Fira Code',ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070d1a;--ink:#eaf2ff;--mut:#a3b5cf;--acc:#4cd7f6;--acc2:#a78bfa;--needle:#ffb454;--ok:#4be09a;--warn:#ffc266;--bad:#ff8a80;--glass:rgba(18,30,56,.55);--glass2:rgba(24,38,70,.78);--gb:rgba(255,255,255,.16);--line:rgba(255,255,255,.14);--soft:rgba(255,255,255,.07);--shadow:0 12px 40px rgba(0,0,0,.45);--m1:rgba(34,211,238,.26);--m2:rgba(139,92,246,.30);--m3:rgba(16,185,129,.20);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070d1a;--ink:#eaf2ff;--mut:#a3b5cf;--acc:#4cd7f6;--acc2:#a78bfa;--needle:#ffb454;--ok:#4be09a;--warn:#ffc266;--bad:#ff8a80;--glass:rgba(18,30,56,.55);--glass2:rgba(24,38,70,.78);--gb:rgba(255,255,255,.16);--line:rgba(255,255,255,.14);--soft:rgba(255,255,255,.07);--shadow:0 12px 40px rgba(0,0,0,.45);--m1:rgba(34,211,238,.26);--m2:rgba(139,92,246,.30);--m3:rgba(16,185,129,.20);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);min-height:100%;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 40% at 15% 20%,var(--m1),transparent 70%),radial-gradient(38% 38% at 85% 15%,var(--m2),transparent 70%),radial-gradient(45% 45% at 70% 90%,var(--m3),transparent 70%);animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(3%,-3%,0) rotate(6deg) scale(1.08)}}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;margin:0;letter-spacing:-.01em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:20px">Admit Compass estimates your admission chance for English-taught master's programmes in Germany. It needs JavaScript to map your syllabus and run the model.</p></noscript>
+<style>
+.glass,.card,.tile,.pg,.banner,header .bar,.faq details,.step,.feat{background:var(--glass);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border:1px solid var(--gb);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.18)}
+header{position:sticky;top:0;z-index:10;padding:10px 12px 0}
+header .bar{max-width:1120px;margin:0 auto;padding:8px 14px;border-radius:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:600 19px var(--disp);color:var(--ink);text-decoration:none}
+.brand svg{width:30px;height:30px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{padding:9px 14px;min-height:40px;border-radius:10px;color:var(--mut);text-decoration:none;font-weight:500;transition:background .2s,color .2s}
+nav a:hover{color:var(--ink);background:var(--soft)}
+nav a[aria-current=page]{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04101e;box-shadow:0 0 18px color-mix(in srgb,var(--acc) 45%,transparent)}
+:root:not([data-theme="dark"]) nav a[aria-current=page]{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav a[aria-current=page]{color:#04101e}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 60px}
+.panel{display:none}.panel.on{display:block}
+.lead{color:var(--mut);max-width:70ch;margin:8px 0 20px;font-size:17px}
+.banner{border-radius:12px;padding:12px 16px;margin-bottom:16px;border-left:3px solid var(--needle)}
+.card{border-radius:18px;padding:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut);font-weight:500}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;min-width:0;transition:border-color .2s,box-shadow .2s}
+input:hover,select:hover,textarea:hover{border-color:var(--acc)}
+select option{color:#0d1b2a;background:#fff}
+textarea{width:100%;font-family:var(--mono);font-size:13px;resize:vertical}
+.chk{flex-direction:row;align-items:center;gap:10px;color:var(--ink);min-height:44px}.chk input{width:20px;height:20px;min-height:0;accent-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:8px 14px;border-radius:99px;font:inherit;font-size:13.5px;cursor:pointer;min-height:40px;transition:all .2s}
+.chip:hover{border-color:var(--acc)}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04101e;border-color:transparent;font-weight:600}
+.btn{font:600 14.5px var(--body);border-radius:12px;border:1px solid var(--gb);background:var(--glass2);color:var(--ink);padding:11px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(0,0,0,.25)}
+.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04101e;border-color:transparent;box-shadow:0 0 24px color-mix(in srgb,var(--acc) 40%,transparent)}
+:root[data-theme="light"] .btn.pri{color:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:600}h3{font-size:16.5px;margin-bottom:8px;font-weight:600}
+.sec{margin-top:24px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:600;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.bars{display:grid;gap:8px}
+.brow{display:grid;grid-template-columns:minmax(120px,190px) 1fr 70px;gap:12px;align-items:center;font-size:13.5px}
+.track{height:10px;background:var(--soft);border-radius:8px;overflow:hidden;position:relative}
+.fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:8px;box-shadow:0 0 10px color-mix(in srgb,var(--acc) 50%,transparent)}
+.fill.n{background:linear-gradient(90deg,var(--bad),var(--needle));box-shadow:none}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:16px}
+.tile{border-radius:16px;padding:14px 18px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-2px)}
+.tile[aria-pressed=true]{border-color:var(--acc);box-shadow:var(--shadow),0 0 0 1px var(--acc),0 0 22px color-mix(in srgb,var(--acc) 35%,transparent)}
+.tile b{display:block;font:600 30px var(--disp);color:var(--acc)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){@media screen{.tile b{background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}}}
+.tile span{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;border:1px solid currentColor}
+.pill.ready{color:var(--ok)}.pill.action{color:var(--warn)}.pill.blocked{color:var(--bad)}.pill.closed{color:var(--mut)}
+.pg{border-radius:18px;margin-bottom:10px;transition:border-color .2s}
+.pg:hover{border-color:var(--acc)}
+.pg>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:14px;padding:14px 18px;align-items:center}
+.pg>summary::-webkit-details-marker{display:none}
+.pg h3{margin:0 0 3px;font-size:16px}.sub{color:var(--mut);font-size:13.5px}
+.chance{text-align:right;min-width:120px}
+.chance b{font:600 30px var(--disp);color:var(--needle)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){@media screen{.chance b{background:linear-gradient(135deg,var(--needle),#ff6ec7);-webkit-background-clip:text;background-clip:text;color:transparent}}}
+.chance small{display:block;color:var(--mut);font-size:12px}
+.range{height:6px;background:var(--soft);border-radius:4px;position:relative;margin-top:5px}
+.range i{position:absolute;top:0;height:100%;background:var(--needle);opacity:.4;border-radius:4px}
+.range u{position:absolute;top:-2px;width:3px;height:10px;background:var(--needle);border-radius:2px}
+.det{padding:0 18px 18px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.ck{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:14px}
+.ck li{display:grid;grid-template-columns:18px 1fr;gap:6px}
+.ck .ok{color:var(--ok)}.ck .bad{color:var(--bad)}.ck .act{color:var(--warn)}.ck .info{color:var(--mut)}
+.ck span{color:var(--ink)}
+.mini{font-size:13px;color:var(--mut)}
+svg text{fill:var(--mut);font:11px var(--mono)}
+.warn{color:var(--warn)}.mut{color:var(--mut)}
+/* landing */
+.hero{display:grid;gap:28px;grid-template-columns:1.25fr .75fr;align-items:center;padding:34px 0 10px}
+.hero h1{font-size:clamp(34px,5.6vw,58px);line-height:1.05;font-weight:600}
+.hero h1 em{font-style:normal;color:var(--acc)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){@media screen{.hero h1 em{background:linear-gradient(120deg,var(--acc),var(--acc2) 55%,var(--needle));-webkit-background-clip:text;background-clip:text;color:transparent}}}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:99px;font:500 12.5px var(--mono);color:var(--acc);margin-bottom:16px}
+.orb{aspect-ratio:1;max-width:340px;margin:auto;width:100%;border-radius:50%;display:grid;place-items:center;position:relative}
+.orb svg{width:86%;height:86%;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orb::after{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 35%,transparent),transparent 65%);filter:blur(24px);z-index:-1}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:26px 0}
+.steps,.feats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.step,.feat{border-radius:18px;padding:20px}
+.step svg,.feat svg{width:30px;height:30px;stroke:var(--acc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
+.step p,.feat p{margin:0;color:var(--mut);font-size:14.5px}
+.faq{display:grid;gap:10px}
+.faq details{border-radius:14px;padding:0}.faq summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";float:right;color:var(--acc);font:500 20px var(--mono)}
+.faq details[open] summary::after{content:"\2212"}
+.faq p{margin:0;padding:0 18px 16px;color:var(--mut)}
+footer{max-width:1120px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-size:13px}
+@media print{
+ :root{--bg:#fff;--ink:#111;--mut:#444;--line:#bbb;--soft:#eee;--glass:#fff;--glass2:#fff;--gb:#bbb;--shadow:none;color-scheme:light}
+ body{background:#fff;color:#111}
+ body::before,.orb,nav,#more,#gerBtn,#mBtn,.chip,#q,#sort{display:none!important}
+ .glass,.card,.tile,.pg,.banner,header .bar,.faq details,.step,.feat{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:1px solid #bbb!important}
+ header{position:static}
+ .panel{display:block!important;break-before:page}
+ .panel:first-of-type{break-before:auto}
+ .pg>summary{break-inside:avoid}
+ details{display:block}details>.det,details>div{display:block!important}
+ a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px;color:#555;word-break:break-all}
+}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.orb{max-width:220px;order:-1}.pg>summary{grid-template-columns:1fr}.chance{text-align:left}.brow{grid-template-columns:110px 1fr 56px}nav{margin-left:0;width:100%}}
+</style>
+
+<header><div class="bar">
+<a class="brand" href="#home" aria-label="Admit Compass home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cd7f6"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><circle cx="16" cy="16" r="14" fill="none" stroke="url(#lg)" stroke-width="2.4"/><path d="M16 5l4.2 11H11.8z" fill="#ffb454"/><path d="M16 27l-4.2-11h8.4z" fill="url(#lg)"/></svg>Admit Compass</a>
+<nav id="nav" aria-label="Main"><a href="#home" data-t="home">Home</a><a href="#profile" data-t="profile">Profile</a><a href="#syllabus" data-t="syllabus">Syllabus</a><a href="#matches" data-t="matches">Matches</a><a href="#model" data-t="model">Model lab</a></nav>
+</div></header>
+<main>
+
+<section class="panel" id="p-home" aria-labelledby="h1">
+<div class="hero"><div><span class="eyebrow glass">AI-assisted admission estimates · Germany</span>
+<h1 id="h1">Know your odds for a <em>German master's</em> before you apply</h1>
+<p class="lead">Admit Compass reads your grades and syllabus, checks the published entry rules of <span id="hEng">1,787</span> English-taught programmes, and estimates your admission chance with an uncertainty range. Entry rules are confirmed with the university for a small number of programmes so far, and parsed from official listings for the rest, so treat a verdict as a shortlist rather than a decision.</p>
+<div class="row"><a class="btn pri" href="#matches">See example matches</a><a class="btn" href="#syllabus">Map my syllabus</a></div></div>
+<div class="orb glass" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cd7f6"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><circle cx="100" cy="100" r="92" fill="none" stroke="url(#og)" stroke-width="2"/><circle cx="100" cy="100" r="68" fill="none" stroke="url(#og)" stroke-width="1" stroke-dasharray="3 6" opacity=".7"/><circle cx="100" cy="100" r="44" fill="none" stroke="url(#og)" stroke-width="1" opacity=".5"/><g stroke="url(#og)" stroke-width="1.4" opacity=".8"><path d="M100 8v18M100 174v18M8 100h18M174 100h18"/></g><path d="M100 46l16 54H84z" fill="#ffb454"/><path d="M100 154l-16-54h32z" fill="url(#og)"/><circle cx="100" cy="100" r="5" fill="#fff"/></svg></div></div>
+<div class="stats" aria-label="Key figures"><div class="tile glass"><b id="hCount">—</b><span>master's programmes catalogued</span></div><div class="tile glass"><b id="hAuc">0.85</b><span>Model AUC, simulated data only</span></div><div class="tile glass"><b>11</b><span>features per prediction</span></div><div class="tile glass"><b>15</b><span>models in the ensemble</span></div></div>
+<section class="sec" aria-labelledby="hw"><h2 id="hw">How it works</h2><div class="steps sec">
+<article class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg><h3>1. Enter your profile</h3><p>Grade, credits, English proof, tests and the subjects you want. The Bavarian formula converts your grade to the German scale.</p></article>
+<article class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l8 1M7 8l4 8M17 10l-4 6"/></svg><h3>2. Map your syllabus</h3><p>A Naive Bayes classifier groups every course into a subject area and totals the ECTS that programmes check.</p></article>
+<article class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg><h3>3. Rules decide eligibility</h3><p>Minimum grade, ECTS, GRE, English proof, subject credits and deadlines are checked one by one, each with a reason.</p></article>
+<article class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></svg><h3>4. The model ranks your chances</h3><p>An ensemble of logistic regressions gives a percentage and a range, and learns from outcomes people report.</p></article></div></section>
+<section class="sec" aria-labelledby="hf"><h2 id="hf">What is inside</h2><div class="feats sec">
+<article class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><h3>Transparent rules</h3><p>Every blocked or open verdict lists the exact rule behind it, such as a missing GRE or a closed deadline.</p></article>
+<article class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><h3>Uncertainty ranges</h3><p>Fifteen bootstrap models give an 80% interval, so a 40 to 70% estimate is not shown as a false 55%.</p></article>
+<article class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Intake and deadlines</h3><p>Summer 2027 and Winter 2027/28 deadlines are checked against today's date.</p></article>
+<article class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 0114 0M12 12l4-4M3 12h2M19 12h2"/></svg><h3>Learns from outcomes</h3><p>Reported admits and rejections retrain the model, each counting as fifteen simulated applicants.</p></article></div></section>
+<section class="sec faq" aria-labelledby="hq"><h2 id="hq">Questions applicants ask</h2>
+<details><summary>What is an MOI certificate and do German universities accept it?</summary><p>A medium of instruction certificate states that your degree was taught in English. Some programmes accept it instead of IELTS or TOEFL, many do not. Admit Compass shows the verdict for each programme where a university has confirmed it.</p></details>
+<details><summary>Do I need the GRE for a German master's?</summary><p>Only some programmes require it, often for applicants with a degree from outside the EU. The rule engine shows when the GRE is required for your country and whether you hold one.</p></details>
+<details><summary>How is the admission chance calculated?</summary><p>An ensemble of 15 logistic regression models scores eleven features: grade against the typical cut-off, subject ECTS coverage, syllabus similarity, total ECTS, work experience, English proof, university type, subject fit and missing tests. The spread of the 15 models gives the range.</p></details>
+<details><summary>Is the model accurate?</summary><p>Until real outcomes are reported it trains on simulated applicants, so treat the percentage as a ranking aid. The Model lab page shows accuracy, calibration and the learned weights so you can judge it yourself.</p></details>
+<details><summary>Is my data stored?</summary><p>Your profile and syllabus stay in your browser. Only an outcome you choose to report is shared, without a name.</p></details>
+<details><summary>What is the difference between Summer and Winter intake?</summary><p>Winter semester starts in October and Summer semester in April. Many programmes admit in winter only, so the deadline check depends on the intake you pick.</p></details></section>
+</section>
+
+<section class="panel" id="p-profile"><h2>Your profile</h2><p class="lead">Grade, credits, English and test status. Everything stays in your browser until you choose to report an outcome.</p><div id="exBanner"></div>
+<div class="card"><div class="grid" id="pform"></div><div class="sec"><h3>Subjects you want to study</h3><div class="chips" id="goals"></div></div><p class="mut" id="calc"></p></div></section>
+
+<section class="panel" id="p-syllabus"><h2>Syllabus mapper</h2><p class="lead">Paste one course per line with its credits. A Naive Bayes text classifier assigns each course to a subject area and converts credits to ECTS. Correct a wrong label and the classifier learns from it.</p>
+<div class="card"><label for="syl">Courses, one per line: name, credits</label><textarea id="syl" rows="9" spellcheck="false"></textarea>
+<div class="row" style="margin-top:10px"><label for="crTot" style="width:170px">Degree total credits<input id="crTot" type="number" min="1" step="1" placeholder="auto"></label><label for="ectsTot" style="width:170px">Equals ECTS<input id="ectsTot" type="number" min="60" max="300" step="1"></label><button class="btn pri" id="mapBtn" type="button">Map syllabus</button><button class="btn" id="exBtn" type="button">Load example</button><label class="btn" style="flex-direction:row;cursor:pointer" for="fileIn">Upload .csv / .txt<input id="fileIn" type="file" accept=".csv,.txt,.tsv" hidden></label></div></div>
+<div class="sec" id="sylOut"></div></section>
+
+<section class="panel" id="p-matches"><h2>Your matches</h2><div id="mBanner"></div><div class="tiles" id="tiles"></div>
+<div class="row" style="margin-bottom:12px"><label for="q" style="flex:1;min-width:200px">Search<input id="q" type="search" placeholder="Programme, university or city"></label><label class="chk" for="moiOnly" style="align-self:end"><input id="moiOnly" type="checkbox">MOI accepted only</label><label class="chk" for="showAll" style="align-self:end"><input id="showAll" type="checkbox">Show all, ignore my filters</label><label for="sort">Sort by<select id="sort"><option value="p">Admit chance</option><option value="u">University</option><option value="fee">Tuition</option></select></label></div>
+<div id="where"></div><div id="list"></div><div class="row"><button class="btn" id="more" type="button" hidden>Show more</button></div>
+<section class="sec" aria-labelledby="gh"><h2 id="gh">German-taught catalogue</h2><p class="lead">8,480 further master's programmes taught in German. Entry rules for these are not yet verified, so they are listed for search only and carry no admission chance.</p><div id="gerOut"><button class="btn" id="gerBtn" type="button">Search the German-taught catalogue</button></div></section>
+<section class="sec" aria-labelledby="mh"><h2 id="mh">Programme missing?</h2><p class="lead">The catalogue comes from the DAAD and HRK listings, which do leave programmes out. Tell us what is missing and it gets added by hand.</p>
+<div class="card"><div class="row"><label for="mUni" style="flex:1;min-width:190px">University<input id="mUni" type="text" placeholder="e.g. Karlsruhe Institute of Technology"></label><label for="mProg" style="flex:1;min-width:190px">Programme<input id="mProg" type="text" placeholder="e.g. Computational and Data Science"></label><button class="btn pri" id="mBtn" type="button" style="align-self:end">Report it</button></div><p class="mini" id="mMsg"></p></div></section></section>
+
+<section class="panel" id="p-model"><h2>Model lab</h2><p class="lead">How the numbers are made, and how far to trust them. The chance is a logistic-regression ensemble over eleven features. It starts from a simulated prior and retrains as real outcomes are reported.</p><div id="lab"></div></section>
+</main>
+<footer role="contentinfo">Admit Compass gives estimates, not decisions. Rules come from the DAAD listing, official pages and university replies, and can be out of date: check the programme website before you apply. Chances come from a model trained on simulated applicants until enough real outcomes exist.</footer>
+<script src="config.js"></script><script src="db.js"></script><script src="ml.js"></script><script src="consts.js"></script><script src="rules.js"></script>
+<script>
+'use strict';
+const DP=(window.AC_CONFIG&&window.AC_CONFIG.dataPath)||'';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let KNOWN={},UNI_MOI={},DATA=[],EXTRA=[],GER=null,gshown=25,P=null,SYL=[],NB=null,TF=null,PDOC=[],ENS=null,MU=null,METR=null,OUT=[],EV=[],seg='ready',shown=30,sylText='',db=null;
+const BLANK={country:'IN',field:'aids',scale:'cgpa10',grade:'',pass:5,years:4,ects:240,exp:0,moi:true,ielts:'',toefl:'',ger:0,gre:false,dmat:false,aps:'done',intake:'s',fee:99999,goals:[0,1],ex:false};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- classifier ---------- */
+function newNB(){const nb=new ML.SubjectNB(AREAS.map(a=>a[0]));for(const[a,l]of Object.entries(SEED))l.forEach(t=>nb.learn(a,t));const s=store.get('ac.nb2');if(s&&s.fix)s.fix.forEach(([a,t])=>nb.learn(a,t,3));return nb}
+function fixes(){return(store.get('ac.nb2')||{}).fix||[]}
+function mapCourses(text){
+  const out=[];for(const raw of text.split(/\r?\n/)){const line=raw.trim();if(!line)continue;
+    const m=line.match(/^(.+?)\s*[,;|\t]\s*(\d+(?:\.\d+)?)\b/);const name=(m?m[1]:line).replace(/^["']|["']$/g,'').trim(),cr=m?+m[2]:3;
+    if(!name||/^(course|subject|name)\b/i.test(name)&&!m)continue;
+    const r=NB.predict(name);out.push({n:name,cr,area:r.area,conf:r.conf,ov:null})}
+  return out;
+}
+function areaEcts(){const f=factor(),AE=Object.fromEntries(AREAS.map(a=>[a[0],0]));for(const c of SYL)AE[c.ov||c.area]+=c.cr*f;return AE}
+function factor(){const sum=SYL.reduce((a,c)=>a+c.cr,0)||1,t=+$('#crTot')?.value||0;return(+P.ects||240)/(t||sum)}
+
+/* ---------- profile form ---------- */
+const FIELDSDEF=[['country','Degree country','sel',()=>Object.entries(COUNTRIES).map(([k,c])=>[k,c.n])],['field','Your field','sel',()=>Object.entries(FIELDS).map(([k,f])=>[k,f.n])],
+['scale','Grade scale','sel',()=>[['cgpa10','CGPA out of 10'],['pct','Percentage'],['cgpa4','GPA out of 4']]],['grade','Your grade','num'],['pass','Lowest passing grade','num'],['years','Degree length (years)','sel',()=>[[3,'3 years'],[4,'4 years']]],
+['ects','Degree ECTS equivalent','num'],['exp','Work experience (years)','num'],['ielts','IELTS (overall)','num'],['toefl','TOEFL iBT','num'],['ger','German level','sel',()=>LV.map((l,i)=>[i,l])],
+['aps','APS certificate','sel',()=>[['no','Not started'],['done','Done'],['na','Not needed']]],['intake','Intake','sel',()=>[['s','Summer 2027'],['w','Winter 2027/28'],['a','Either']]],['fee','Tuition limit per semester','sel',()=>[[0,'Free only'],[500,'Up to 500 EUR'],[1500,'Up to 1,500 EUR'],[99999,'No limit']]]];
+function buildForm(){
+  $('#pform').innerHTML=FIELDSDEF.map(([k,l,t,o])=>t==='sel'?`<label for="f_${k}">${l}<select id="f_${k}">${o().map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join('')}</select></label>`:`<label for="f_${k}">${l}<input id="f_${k}" type="number" step="any" min="0"></label>`).join('')+
+  `<label class="chk" for="f_moi"><input id="f_moi" type="checkbox">I can get an MOI certificate</label><label class="chk" for="f_gre"><input id="f_gre" type="checkbox">I hold a GRE/GMAT score</label><label class="chk" for="f_dmat"><input id="f_dmat" type="checkbox">I hold a dMAT result</label>`;
+  $('#goals').innerHTML=TAGS.slice(0,19).map((t,i)=>`<button type="button" class="chip" data-g="${i}" aria-pressed="false">${esc(t)}</button>`).join('');
+  fillForm();
+  $('#pform').addEventListener('input',e=>{const el=e.target,k=el.id.slice(2);P[k]=el.type==='checkbox'?el.checked:el.type==='number'?(el.value===''?'':+el.value):(['country','field','scale','aps','intake'].includes(k)?el.value:+el.value);if(k==='years'){P.ects=P.years>=4?240:180;$('#f_ects').value=P.ects}P.ex=false;changed()});
+  $('#goals').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=+b.dataset.g,i=P.goals.indexOf(g);i<0?P.goals.push(g):P.goals.splice(i,1);P.ex=false;changed()});
+}
+function fillForm(){for(const[k]of FIELDSDEF){const el=$('#f_'+k);if(el)el.value=P[k]??''}for(const k of['moi','gre','dmat'])$('#f_'+k).checked=!!P[k];document.querySelectorAll('#goals .chip').forEach(c=>c.setAttribute('aria-pressed',P.goals.includes(+c.dataset.g)))}
+let tmr;function changed(){document.querySelectorAll('#goals .chip').forEach(c=>c.setAttribute('aria-pressed',P.goals.includes(+c.dataset.g)));store.set('ac.p',P);clearTimeout(tmr);tmr=setTimeout(()=>{run();},120)}
+
+/* ---------- syllabus panel ---------- */
+function renderSyl(){
+  const el=$('#sylOut');if(!SYL.length){el.innerHTML='<p class="mut">No syllabus mapped yet. Paste your courses and press Map syllabus.</p>';return}
+  const AE=areaEcts(),tot=Object.values(AE).reduce((a,b)=>a+b,0),mx=Math.max(...Object.values(AE),1),f=factor();
+  const gate=Object.keys(GATE_NAME).map(k=>`<div class="brow"><span>${esc(GATE_NAME[k])}</span><div class="track"><div class="fill" style="width:${Math.min(100,GATE_SUM[k](AE)/60*100)}%"></div></div><span class="num">${Math.round(GATE_SUM[k](AE))} ECTS</span></div>`).join('');
+  const bars=AREAS.map(([k,n])=>`<div class="brow"><span>${esc(n)}</span><div class="track"><div class="fill" style="width:${AE[k]/mx*100}%"></div></div><span class="num">${AE[k].toFixed(1)}</span></div>`).join('');
+  const rows=SYL.map((c,i)=>{const a=c.ov||c.area;return`<tr><td>${esc(c.n)}</td><td class="num">${c.cr}</td><td class="num">${(c.cr*f).toFixed(1)}</td><td><select data-i="${i}" aria-label="Subject area for ${esc(c.n)}">${AREAS.map(([k,n])=>`<option value="${k}"${k===a?' selected':''}>${esc(n)}</option>`).join('')}</select></td><td class="num" style="min-width:90px"><div class="track"><div class="fill${c.ov?'':c.conf<.6?' n':''}" style="width:${(c.ov?1:c.conf)*100}%"></div></div>${c.ov?'you':Math.round(c.conf*100)+'%'}</td></tr>`}).join('');
+  el.innerHTML=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))"><div class="card"><h3>ECTS by subject area</h3><p class="mini">${SYL.length} courses · ${tot.toFixed(0)} ECTS (1 credit = ${f.toFixed(2)} ECTS)</p><div class="bars">${bars}</div></div><div class="card"><h3>What programmes check</h3><p class="mini">Typical requirements are 20 to 45 ECTS in each of these.</p><div class="bars">${gate}</div></div></div>
+  <div class="card sec"><h3>Course labels</h3><p class="mini">Low-confidence labels are marked red. Change a label and the classifier updates immediately.</p><div class="scroll"><table><thead><tr><th>Course</th><th>Credits</th><th>ECTS</th><th>Subject area</th><th>Confidence</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+$('#sylOut').addEventListener('change',e=>{const s=e.target.closest('select[data-i]');if(!s)return;const c=SYL[+s.dataset.i];c.ov=s.value;const st=store.get('ac.nb2')||{fix:[]};st.fix.push([s.value,c.n]);store.set('ac.nb2',st);NB.learn(s.value,c.n,3);P.ex=false;renderSyl();run()});
+function doMap(){sylText=$('#syl').value;store.set('ac.syl',{t:sylText,cr:$('#crTot').value});SYL=mapCourses(sylText);renderSyl();run()}
+
+/* ---------- model ---------- */
+function trainModel(){
+  const tr=ML.makeSynthetic(4000,11),te=ML.makeSynthetic(1500,99);let X=tr.X.slice(),y=tr.y.slice(),w=tr.X.map(()=>1),nReal=0;
+  for(const o of OUT){if(o.x&&o.x.length===11&&(o.r==='admitted'||o.r==='rejected')){X.push(o.x);y.push(o.r==='admitted'?1:0);w.push(15);nReal++}}
+  ENS=new ML.Ensemble(11,15).fit(X,y,w);
+  MU=Array.from({length:11},(_,j)=>X.reduce((a,x)=>a+x[j],0)/X.length);
+  const ps=te.X.map(x=>ENS.predict(x).p);
+  METR={auc:ML.auc(ps,te.y),brier:ML.brier(ps,te.y),cal:ML.calibration(ps,te.y),loss:ENS.members[0].loss,w:ENS.weights(),nReal,nSyn:tr.X.length,base:y.reduce((a,b)=>a+b,0)/y.length,
+        cov:ps.reduce((a,p,i)=>a,0)};
+}
+function simRanks(){
+  if(!SYL.length||!TF)return null;const f=factor(),txt=SYL.map(c=>Array(Math.max(1,Math.round(c.cr*f/3))).fill(c.n).join(' ')).join(' ');
+  const v=TF.embed(txt),s=TF.vec.map(u=>ML.TfIdf.cos(v,u)),sorted=s.slice().sort((a,b)=>a-b);
+  return s.map(z=>{let lo=0,hi=sorted.length;while(lo<hi){const m=(lo+hi)>>1;sorted[m]<z?lo=m+1:hi=m}return lo/sorted.length});
+}
+function run(){
+  if(!DATA.length||!ENS)return;const g=gGrade(),AE=areaEcts(),haveSyl=SYL.length>0,sims=simRanks();
+  const want=(P.goals||[]).map(i=>T(i));
+  EV=[];for(let i=0;i<DATA.length;i++){const x=DATA[i];
+    const okGoal=!want.length||x.tags.some(t=>want.includes(t));
+    const okIntake=P.intake==='a'||(P.intake==='s'?x.s:x.w);
+    const okFee=P.fee>=99999||x.fee===0||(x.fee!=null&&x.fee<=P.fee)||(x.fee==null&&!x.priv&&P.fee>0);
+    const ev=evaluate(x,{g,AE,haveSyl});ev.i=i;ev.moi=moiVerdict(x);ev.sim=sims?sims[i]:0.5;ev.vec=featureVec(ev,ev.sim);const pr=ENS.predict(ev.vec);ev.pr=pr;
+    ev.pass=okGoal&&okIntake&&okFee;
+    ev.why=[okGoal?null:'goal subjects',okIntake?null:(P.intake==='s'?'no summer intake':'no winter intake'),okFee?null:'fee limit'].filter(Boolean);
+    ev.p=ev.st==="blocked"?Math.min(pr.p,0.05):Math.min(0.92,pr.p);ev.lo=Math.min(ev.p,pr.lo);ev.hi=ev.st==="blocked"?Math.min(0.06,pr.hi):Math.min(0.95,pr.hi);EV.push(ev)}
+  $('#calc').innerHTML=g==null?'Enter a grade within your scale.':`Your German grade equivalent is <b>${g.toFixed(1)}</b> (Bavarian formula), degree ${P.ects} ECTS.`;
+  $('#exBanner').innerHTML=P.ex?'<div class="banner"><b>Example profile.</b> This is a sample applicant with a CGPA of 8.0. Change any field and your own numbers replace it.</div>':'';
+  renderMatches();renderLab();
+}
+const BAND=p=>p>=.7?'Strong':p>=.45?'Fair':p>=.25?'Reach':'Long shot';
+const CONF={verified:' <span class="pill ready" title="Entry rules confirmed by the university">rules verified</span>',
+ listing:' <span class="pill closed" title="Entry rules parsed from the listing text, not confirmed">rules from the listing</span>',
+ partial:' <span class="pill action" title="The listing names more credit rules than the engine captured">rules incomplete</span>',
+ missing:' <span class="pill action" title="The listing names credit rules the engine did not capture">rules not captured</span>',
+ none:''};
+const SEGS=[['ready','Ready to apply'],['action','Needs an action'],['blocked','Blocked by a rule'],['closed','Deadline passed']];
+const inFilter=e=>e.pass||$('#showAll').checked;
+function renderMatches(){
+  const n=s=>EV.filter(e=>e.st===s&&inFilter(e)).length;
+  const moiN=EV.filter(e=>e.moi==='yes'&&inFilter(e)).length,moiAll=DATA.filter(x=>moiVerdict(x)==='yes').length;
+  $('#mBanner').innerHTML=(P.ex?'<div class="banner"><b>Example profile and syllabus.</b> Open Profile and Syllabus to enter yours.</div>':'')
+   +`<div class="banner"><b>${moiAll} programmes are confirmed to accept an MOI certificate</b> across the ${DATA.length.toLocaleString()} English-taught programmes scored here. ${moiN} of them match your goals, intake and fee limit, which is what the groups below count. Widen your goal subjects or set the intake to Either to see more.</div>`
+   +`<div class="banner"><b>How far to trust the rules.</b> Each programme carries a badge: <span class="pill ready">rules verified</span> means a university confirmed them, <span class="pill action">rules incomplete</span> or <span class="pill action">rules not captured</span> means its own page names credit requirements this engine has not read yet, and <span class="pill closed">rules from the listing</span> means they were parsed from listing text. Only ${EV.filter(e=>e.conf==='verified').length?'a handful':'a handful'} of ${DATA.length.toLocaleString()} are verified so far, so treat a verdict as a shortlist, not a decision.</div>`
+   +(!SYL.length?'<div class="banner">No syllabus yet: subject-credit rules show as actions and the similarity feature is neutral. Map your syllabus for sharper chances.</div>':'');
+  $('#tiles').innerHTML=SEGS.map(([k,l])=>`<button class="tile" type="button" data-s="${k}" aria-pressed="${seg===k}"><b>${n(k)}</b><span>${l}</span></button>`).join('');
+  const q=$('#q').value.trim().toLowerCase(),so=$('#sort').value;
+  const mo=$('#moiOnly').checked,hit=e=>!q||(e.x.p+' '+e.x.u+' '+e.x.c).toLowerCase().includes(q);
+  let L=EV.filter(e=>e.st===seg&&inFilter(e)&&(!mo||e.moi==='yes')&&hit(e));
+  // tell the user where the rest of their search went
+  const all=EV.filter(hit),shownHere=all.filter(e=>e.st===seg&&inFilter(e)).length;
+  const elsewhere=SEGS.filter(s=>s[0]!==seg).map(s=>[s[1],all.filter(e=>e.st===s[0]&&inFilter(e)).length]).filter(r=>r[1]);
+  const hidden=all.filter(e=>!e.pass);
+  const reasons=[...new Set(hidden.flatMap(e=>e.why))];
+  $('#where').innerHTML=!q?'':`<div class="banner"><b>${all.length} programme${all.length===1?'':'s'} match "${esc(q)}"</b> in the catalogue of ${DATA.length.toLocaleString()}. ${shownHere} ${shownHere===1?'is':'are'} in this group${elsewhere.length?', and '+elsewhere.map(r=>`${r[1]} in ${r[0].toLowerCase()}`).join(', '):''}.${hidden.length&&!$('#showAll').checked?` ${hidden.length} ${hidden.length===1?'is':'are'} hidden by your ${reasons.join(' and ')} — tick Show all to see ${hidden.length===1?'it':'them'}.`:''}</div>`;
+  L.sort(so==='p'?(a,b)=>b.p-a.p:so==='u'?(a,b)=>a.x.u.localeCompare(b.x.u):(a,b)=>(a.x.fee??9e9)-(b.x.fee??9e9));
+  $('#list').innerHTML=L.slice(0,shown).map(card).join('')||'<p class="mut">No programmes in this group. Try another group or broaden your goals.</p>';
+  $('#more').hidden=L.length<=shown;$('#more').textContent=`Show more (${L.length-shown} left)`;
+}
+function card(e){const x=e.x,pc=Math.round(e.p*100),top=e.C.find(c=>c[0]==='bad')||e.C.find(c=>c[0]==='act');
+  return`<details class="pg" data-i="${e.i}"><summary><div><h3>${esc(x.p)}</h3><div class="sub">${esc(x.u)} · ${esc(x.c)} · ${x.fee===0?'no tuition':x.fee?x.fee+' EUR per semester':x.priv?'private':'tuition unknown'}</div><div class="sub"><span class="pill ${e.st}">${SEGS.find(s=>s[0]===e.st)[1]}</span>${e.pass?'':' <span class="pill closed">outside your '+esc(e.why.join(' and '))+'</span>'}${e.moi==='yes'?' <span class="pill ready">MOI accepted</span>':e.moi==='no'?' <span class="pill blocked">MOI refused</span>':''}${CONF[e.conf]} ${top?esc(top[1]):''}</div></div>
+  <div class="chance"><b>${pc}%</b><small>${BAND(e.p)} · ${Math.round(e.lo*100)}–${Math.round(e.hi*100)}%</small><div class="range"><i style="left:${e.lo*100}%;width:${Math.max(1,(e.hi-e.lo)*100)}%"></i><u style="left:calc(${e.p*100}% - 1px)"></u></div></div></summary><div class="det" data-det></div></details>`}
+function detail(el){
+  if(el.dataset.done)return;el.dataset.done=1;const e=EV.find(v=>v.i===+el.closest('.pg').dataset.i);if(!e)return;const x=e.x;
+  const IC={ok:'✓',bad:'✕',act:'!',info:'·'},w=METR.w;
+  const contrib=ML.FEATURES.map((f,j)=>j?[f[1],w[j]*(e.vec[j]-MU[j])]:null).filter(Boolean).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,6);
+  const mxc=Math.max(...contrib.map(c=>Math.abs(c[1])),.01);
+  const sim=TF?TF.similar(e.i,4):[];
+  el.innerHTML=`<div><h3>Rule checks</h3><ul class="ck">${e.C.map(c=>`<li class="${c[0]}"><b>${IC[c[0]]}</b><span>${esc(c[1])}</span></li>`).join('')}</ul></div>
+  <div><h3>Why the model says ${Math.round(e.p*100)}%</h3><p class="mini">Each bar shows how a feature moves your odds against an average applicant. Range: 80% of 15 models fall between ${Math.round(e.pr.lo*100)}% and ${Math.round(e.pr.hi*100)}%.</p><div class="bars">${contrib.map(([n,v])=>`<div class="brow"><span>${esc(n)}</span><div class="track"><div class="fill${v<0?' n':''}" style="width:${Math.abs(v)/mxc*100}%"></div></div><span class="num">${v>0?'+':''}${v.toFixed(2)}</span></div>`).join('')}</div>
+  <h3 style="margin-top:14px">Similar programmes</h3><ul class="ck">${sim.map(([j,s])=>`<li class="info"><b>·</b><span>${esc(DATA[j].p)}, ${esc(DATA[j].u)} <span class="mut">(${Math.round(s*100)}% similar)</span></span></li>`).join('')}</ul>
+  <h3 style="margin-top:14px">Applied here?</h3><p class="mini">Report your result without your name. It retrains the model for everyone.</p><div class="row" data-rep="${x.id}"><button class="btn" data-r="admitted" type="button">Admitted</button><button class="btn" data-r="rejected" type="button">Rejected</button><button class="btn" data-r="waitlist" type="button">Waitlisted</button></div></div>`;
+}
+$('#list').addEventListener('toggle',ev=>{if(ev.target.open)detail(ev.target.querySelector('[data-det]'))},true);
+$('#list').addEventListener('click',async ev=>{const b=ev.target.closest('[data-r]');if(!b)return;const id=+b.parentElement.dataset.rep,e=EV.find(v=>v.x.id===id);if(!e)return;
+  const rec={pid:id,r:b.dataset.r,x:e.vec.map(v=>+(+v).toFixed(4)),p:+e.p.toFixed(3),ts:Date.now()};
+  OUT.push(rec);
+  const shared=await ACDB.add('outcomes',rec);
+  b.parentElement.innerHTML=`<span class="mini">Thanks. Recorded${shared?' and shared with everyone':' on this device'}. Retraining…</span>`;
+  setTimeout(()=>{trainModel();run()},50)});
+$('#tiles').addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(!t)return;seg=t.dataset.s;shown=30;renderMatches()});
+$('#q').addEventListener('input',()=>{shown=30;renderMatches()});$('#moiOnly').addEventListener('change',()=>{shown=30;renderMatches()});$('#showAll').addEventListener('change',()=>{shown=30;renderMatches()});$('#sort').addEventListener('change',renderMatches);$('#more').addEventListener('click',()=>{shown+=30;renderMatches()});
+
+/* ---------- model lab ---------- */
+function renderLab(){
+  if(!METR)return;const m=METR,W=ML.FEATURES;{const h=document.getElementById('hAuc');if(h)h.textContent=m.auc.toFixed(2);
+   const c=document.getElementById('hCount');if(c)c.textContent=(DATA.length+(GER?GER.rows.length:8480)).toLocaleString();
+   const e=document.getElementById('hEng');if(e)e.textContent=DATA.length.toLocaleString();}
+  const L=m.loss,lx=i=>30+i*(300/(L.length-1)),mn=Math.min(...L),mxl=Math.max(...L),ly=v=>110-(v-mn)/(mxl-mn||1)*90;
+  const loss=`<svg viewBox="0 0 340 130" width="100%" role="img" aria-label="Training loss falls from ${L[0].toFixed(2)} to ${L[L.length-1].toFixed(2)}"><polyline fill="none" stroke="var(--acc)" stroke-width="2" points="${L.map((v,i)=>lx(i)+','+ly(v)).join(' ')}"/><line x1="30" y1="112" x2="330" y2="112" stroke="var(--line)"/><text x="30" y="126">iteration</text><text x="2" y="${ly(L[0])+3}">${L[0].toFixed(2)}</text><text x="2" y="${ly(L[L.length-1])+3}">${L[L.length-1].toFixed(2)}</text></svg>`;
+  const pts=m.cal.map((b,i)=>b.n?`<circle cx="${30+b.p*150}" cy="${160-b.y*150}" r="${3+Math.min(4,b.n/80)}" fill="var(--needle)"/>`:'').join('');
+  const cal=`<svg viewBox="0 0 200 180" width="100%" style="max-width:260px" role="img" aria-label="Calibration: predicted chance against observed admit rate"><line x1="30" y1="160" x2="180" y2="10" stroke="var(--line)" stroke-dasharray="3 3"/><rect x="30" y="10" width="150" height="150" fill="none" stroke="var(--line)"/>${pts}<text x="30" y="176">predicted</text><text x="2" y="14">seen</text></svg>`;
+  const mxw=Math.max(...Array.from(m.w).map(Math.abs),...ML.PRIOR.map(Math.abs));
+  const wb=W.map((f,j)=>`<div class="brow"><span>${esc(f[1])}</span><div class="track"><div class="fill${m.w[j]<0?' n':''}" style="width:${Math.abs(m.w[j])/mxw*100}%"></div></div><span class="num">${m.w[j].toFixed(2)}</span></div>`).join('');
+  $('#lab').innerHTML=`<div class="tiles"><div class="tile"><b>${m.auc.toFixed(2)}</b><span>AUC on 1,500 held-out simulated applicants</span></div><div class="tile"><b>${m.brier.toFixed(3)}</b><span>Brier score (lower is better)</span></div><div class="tile"><b>${m.nSyn.toLocaleString()}</b><span>simulated training applicants</span></div><div class="tile"><b>${m.nReal}</b><span>real outcomes reported${ACDB.shared?'':' (this device only)'}</span></div></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="card"><h3>Learned weights</h3><p class="mini">Bars point the way each feature moves your chance. Red lowers it.</p><div class="bars">${wb}</div></div>
+  <div class="card"><h3>Training loss</h3>${loss}<h3 style="margin-top:14px">Calibration</h3><p class="mini">Points near the dashed line mean a 60% prediction is admitted about 60% of the time.</p>${cal}</div></div>
+  <div class="card sec"><h3>How it works</h3><ol class="mini" style="margin:0;padding-left:18px;display:grid;gap:6px"><li><b>Rules first.</b> Hard gates (minimum grade, ECTS, GRE, English proof, subject credits, deadline) decide whether you are blocked. They are deterministic and each one shows its reason.</li><li><b>Subject mapping.</b> A multinomial Naive Bayes model with bigram features labels each course. Your corrections are learned with extra weight.</li><li><b>Similarity.</b> TF-IDF vectors compare your syllabus with each programme description. The percentile rank feeds the model.</li><li><b>Chance.</b> A bootstrap ensemble of 15 logistic regressions, trained by Adam with L2 regularisation, scores eleven features. The 10th and 90th percentile of the ensemble gives the range.</li><li><b>Learning.</b> Until real outcomes exist the models train on ${m.nSyn.toLocaleString()} simulated applicants drawn from an expert prior. Each reported outcome counts as 15 simulated ones, so the model drifts toward reality as reports arrive.</li></ol><p class="mini warn">Honest limit: with no real outcomes yet, the AUC measures how well the model recovers the prior, not real committees. Treat chances as a ranking aid.</p></div>`;
+}
+
+/* ---------- German-taught catalogue (search only, no scoring) ---------- */
+async function loadGer(){
+  $('#gerBtn').textContent='Loading…';
+  try{GER=await (await fetch(DP+'german.json')).json()}catch(e){$('#gerOut').innerHTML='<p class="warn">Could not load the German-taught catalogue.</p>';return}
+  $('#gerOut').innerHTML='<div class="row" style="margin-bottom:12px"><label for="gq" style="flex:1;min-width:200px">Search the German-taught catalogue<input id="gq" type="search" placeholder="Programme, university or city"></label></div><div id="gerList"></div><div class="row"><button class="btn" id="gerMore" type="button" hidden>Show more</button></div>';
+  $('#gq').addEventListener('input',()=>{gshown=25;renderGer()});
+  $('#gerMore').addEventListener('click',()=>{gshown+=25;renderGer()});
+  renderGer();
+}
+function renderGer(){
+  if(!GER)return;const q=$('#gq').value.trim().toLowerCase();
+  const L=GER.rows.filter(r=>!q||(r[0]+' '+r[1]+' '+r[2]).toLowerCase().includes(q));
+  $('#gerList').innerHTML=L.slice(0,gshown).map(r=>`<details class="pg"><summary><div><h3>${esc(r[0])}</h3><div class="sub">${esc(r[1])} · ${esc(r[2])} · ${esc(r[3])}</div><div class="sub"><span class="pill closed">Taught in German</span> ${esc(r[5]||'')}</div></div><div class="chance"><small>no chance<br>estimate</small></div></summary><div class="det"><div><h3>What the listing says</h3><ul class="ck"><li class="info"><b>·</b><span>Duration: ${esc(r[6]||'not stated')}</span></li><li class="info"><b>·</b><span>Deadline: ${esc(r[7]||'not stated')}</span></li><li class="info"><b>·</b><span>German level required: ${esc(r[8]||'not stated')}</span></li><li class="act"><b>!</b><span>Entry rules are not verified for German-taught programmes, so no admission chance is shown.</span></li>${r[9]?`<li class="info"><b>·</b><span><a href="${esc(r[9])}" target="_blank" rel="noopener">Official listing</a></span></li>`:''}</ul></div></div></details>`).join('')||'<p class="mut">No programme matches that search.</p>';
+  $('#gerMore').hidden=L.length<=gshown;$('#gerMore').textContent=`Show more (${L.length-gshown} left)`;
+}
+/* ---------- report a missing programme ---------- */
+async function reportMissing(){
+  const u=$('#mUni').value.trim(),p=$('#mProg').value.trim();
+  if(!u||!p){$('#mMsg').textContent='Enter both the university and the programme.';return}
+  const rec={u:u.slice(0,120),p:p.slice(0,160),ts:Date.now()};
+  const shared=await ACDB.add('missing',rec);
+  $('#mMsg').textContent=shared?'Thanks. Reported, and it will be added by hand.':'Thanks. Saved on this device; it will be sent once a shared database is configured.';
+  $('#mUni').value='';$('#mProg').value='';
+}
+/* ---------- routing and start ---------- */
+function route(){const t=(location.hash||'#home').slice(1),ok=['home','profile','syllabus','matches','model'].includes(t)?t:'home';document.title=({home:"Admit Compass | German Master's Admission Chance Calculator",profile:"Your profile | Admit Compass",syllabus:"Syllabus to ECTS mapper | Admit Compass",matches:"Master's programme matches in Germany | Admit Compass",model:"Model lab: accuracy and calibration | Admit Compass"})[ok];window.scrollTo(0,0);document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+ok));document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.t===ok)||0);document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.t===ok)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+addEventListener('hashchange',route);
+async function init(){
+  $('#list').innerHTML='<p class="mut">Loading 1,783 programmes…</p>';
+  try{const PARTS=3;
+    const got=await Promise.all([...Array.from({length:PARTS},(_,i)=>fetch(DP+`english-${i+1}.json`)),fetch(DP+'knowledge.json'),fetch(DP+'extra.json')].map(p=>p.then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})));
+    DATA=got.slice(0,PARTS).flat();const k=got[PARTS];KNOWN=k.KNOWN;UNI_MOI=k.UNI_MOI;EXTRA=got[PARTS+1];DATA=DATA.concat(EXTRA)}catch(e){$('#list').innerHTML='<p class="warn">Could not load the programme data. Reload the page.</p>';return}
+  const sp=store.get('ac.p');P=Object.assign({},BLANK,sp||{grade:8.0,ex:true});OUT=[];
+  NB=newNB();PDOC=DATA.map(x=>[x.p,x.p,x.sub,x.tags.join(' '),(x.req||'').slice(0,700)].join(' '));TF=new ML.TfIdf(PDOC);
+  buildForm();const ss=store.get('ac.syl');sylText=ss?ss.t:EXAMPLE_SYLLABUS;$('#syl').value=sylText;if(ss&&ss.cr)$('#crTot').value=ss.cr;$('#ectsTot').value=P.ects;
+  $('#ectsTot').addEventListener('input',e=>{P.ects=+e.target.value||240;$('#f_ects').value=P.ects;changed();renderSyl()});
+  $('#gerBtn').addEventListener('click',loadGer);$('#mBtn').addEventListener('click',reportMissing);
+  $('#mapBtn').addEventListener('click',doMap);$('#exBtn').addEventListener('click',()=>{$('#syl').value=EXAMPLE_SYLLABUS;doMap()});
+  $('#fileIn').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('#syl').value=await f.text();doMap()});
+  SYL=mapCourses(sylText);route();renderSyl();
+  setTimeout(()=>{trainModel();run();connect()},30);
+}
+async function connect(){
+  await ACDB.init();
+  const all=(await ACDB.all('outcomes')).filter(o=>o&&Array.isArray(o.x)&&o.x.length===11);
+  const seen=new Set(OUT.map(o=>o.ts+':'+o.pid));
+  const add=all.filter(o=>!seen.has(o.ts+':'+o.pid));
+  if(add.length){OUT=OUT.concat(add);trainModel();run()}else renderLab();
+}
+init();
+</script>
+</body>
+</html>
