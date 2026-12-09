@@ -4,7 +4,7 @@ Admission chance estimates for English-taught master's programmes in Germany. Pa
 syllabus, and the site maps every course to a subject area, checks each programme's published
 entry rules, and gives a chance with an uncertainty range.
 
-**Live site:** _set once GitHub Pages is enabled_
+**Live site:** https://raghuls33.github.io/admit-compass/
 
 ## What it does
 
@@ -56,8 +56,10 @@ python3 -m http.server 8765      # then open http://localhost:8765
 
 Without one the site still works; reports are kept in the visitor's own browser.
 
-**Supabase.** Create a project, run `data/schema.sql` in the SQL editor, then uncomment the
-`supabase` block in `config.js` with your project URL and anon key.
+**Supabase.** This repository is already wired to a Supabase project: the tables and policies
+from `data/schema.sql` are in place and `config.js` holds the project URL and publishable key.
+To point it at a different project, create one, run `data/schema.sql` in its SQL editor, and
+replace those two values.
 
 **Firebase.** Create a Firestore database, then uncomment the `firebase` block in `config.js`
 with your project id and web API key, and allow reads and creates on the `outcomes` and
