@@ -274,7 +274,7 @@ function run(){
     const ev=evaluate(x,{g,AE,haveSyl});ev.i=i;ev.moi=moiVerdict(x);ev.sim=sims?sims[i]:0.5;ev.vec=featureVec(ev,ev.sim);const pr=ENS.predict(ev.vec);ev.pr=pr;
     ev.pass=okGoal&&okIntake&&okFee;
     ev.why=[okGoal?null:'goal subjects',okIntake?null:(P.intake==='s'?'no summer intake':'no winter intake'),okFee?null:'fee limit'].filter(Boolean);
-    ev.p=ev.st==="blocked"?Math.min(pr.p,0.05):ev.st==="conditional"?Math.min(pr.p,0.55):Math.min(0.92,pr.p);ev.lo=Math.min(ev.p,pr.lo);ev.hi=ev.st==="blocked"?Math.min(0.06,pr.hi):ev.st==="conditional"?Math.min(0.7,pr.hi):Math.min(0.95,pr.hi);EV.push(ev)}
+    ev.p=ev.st==="blocked"?Math.min(pr.p,0.05):ev.st==="conditional"?Math.min(0.55,pr.p*0.6):Math.min(0.92,pr.p);ev.lo=Math.min(ev.p,ev.st==="conditional"?pr.lo*0.6:pr.lo);ev.hi=ev.st==="blocked"?Math.min(0.06,pr.hi):ev.st==="conditional"?Math.min(0.68,Math.max(ev.p+0.04,pr.hi*0.7)):Math.min(0.95,pr.hi);EV.push(ev)}
   $('#calc').innerHTML=g==null?'Enter a grade within your scale.':`Your German grade equivalent is <b>${g.toFixed(1)}</b> (Bavarian formula), degree ${P.ects} ECTS.`;
   $('#exBanner').innerHTML=P.ex?'<div class="banner"><b>Example profile.</b> This is a sample applicant with a CGPA of 8.0. Change any field and your own numbers replace it.</div>':'';
   renderMatches();renderLab();
