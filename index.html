@@ -192,10 +192,18 @@ footer{max-width:1120px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-
 <section class="panel" id="p-model"><h2>Model lab</h2><p class="lead">How the numbers are made, and how far to trust them. The chance is a logistic-regression ensemble over eleven features. It starts from a simulated prior and retrains as real outcomes are reported.</p><div id="lab"></div></section>
 </main>
 <footer role="contentinfo">Admit Compass gives estimates, not decisions. Rules come from the DAAD listing, official pages and university replies, and can be out of date: check the programme website before you apply. Chances come from a model trained on simulated applicants until enough real outcomes exist.</footer>
-<script src="config.js"></script><script src="db.js"></script><script src="ml.js"></script><script src="consts.js"></script><script src="rules.js"></script>
+<!-- AC_BUILD is replaced with the commit sha when the site is deployed. GitHub Pages serves every
+     file with max-age=600 and the files expire independently, so without a stamp a returning visitor
+     can run a cached rules.js against a freshly fetched knowledge.json. The rule data carries fields
+     that only newer code reads, so that pairing would silently drop confirmed entry rules and call a
+     blocked programme ready. Stamping ties the whole set to one commit: a cached page keeps its own
+     matching files, and a fresh page gets a fresh set. -->
+<script>window.AC_BUILD='AC_BUILD_SHA';</script>
+<script src="config.js?v=AC_BUILD_SHA"></script><script src="db.js?v=AC_BUILD_SHA"></script><script src="ml.js?v=AC_BUILD_SHA"></script><script src="consts.js?v=AC_BUILD_SHA"></script><script src="rules.js?v=AC_BUILD_SHA"></script>
 <script>
 'use strict';
 const DP=(window.AC_CONFIG&&window.AC_CONFIG.dataPath)||'';
+const BV=(window.AC_BUILD&&window.AC_BUILD!=='AC_BUILD_SHA')?'?v='+window.AC_BUILD:'';
 /* Your list. No account: a random id identifies this browser, and the sync code on the
    Profile page moves everything to another device. Nothing here needs a password. */
 const STATES=[['shortlist','Shortlisted'],['applied','Applied'],['admitted','Admitted'],['waitlist','Waitlisted'],['rejected','Rejected']];
@@ -418,7 +426,7 @@ function syncApply(code){
 /* ---------- German-taught catalogue (search only, no scoring) ---------- */
 async function loadGer(){
   $('#gerBtn').textContent='Loading…';
-  try{GER=await (await fetch(DP+'german.json')).json()}catch(e){$('#gerOut').innerHTML='<p class="warn">Could not load the German-taught catalogue.</p>';return}
+  try{GER=await (await fetch(DP+'german.json'+BV)).json()}catch(e){$('#gerOut').innerHTML='<p class="warn">Could not load the German-taught catalogue.</p>';return}
   $('#gerOut').innerHTML='<div class="row" style="margin-bottom:12px"><label for="gq" style="flex:1;min-width:200px">Search the German-taught catalogue<input id="gq" type="search" placeholder="Programme, university or city"></label></div><div id="gerList"></div><div class="row"><button class="btn" id="gerMore" type="button" hidden>Show more</button></div>';
   $('#gq').addEventListener('input',()=>{gshown=25;renderGer()});
   $('#gerMore').addEventListener('click',()=>{gshown+=25;renderGer()});
@@ -445,7 +453,7 @@ addEventListener('hashchange',route);
 async function init(){
   $('#list').innerHTML='<p class="mut">Loading 1,783 programmes…</p>';
   try{const PARTS=3;
-    const got=await Promise.all([...Array.from({length:PARTS},(_,i)=>fetch(DP+`english-${i+1}.json`)),fetch(DP+'knowledge.json'),fetch(DP+'extra.json')].map(p=>p.then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})));
+    const got=await Promise.all([...Array.from({length:PARTS},(_,i)=>fetch(DP+`english-${i+1}.json`+BV)),fetch(DP+'knowledge.json'+BV),fetch(DP+'extra.json'+BV)].map(p=>p.then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})));
     DATA=got.slice(0,PARTS).flat();const k=got[PARTS];KNOWN=k.KNOWN;UNI_MOI=k.UNI_MOI;EXTRA=got[PARTS+1];DATA=DATA.concat(EXTRA)}catch(e){$('#list').innerHTML='<p class="warn">Could not load the programme data. Reload the page.</p>';return}
   const sp=store.get('ac.p');P=Object.assign({},BLANK,sp||{grade:8.0,ex:true});OUT=[];TRACK=store.get('ac.track')||{};
   NB=newNB();PDOC=DATA.map(x=>[x.p,x.p,x.sub,x.tags.join(' '),(x.req||'').slice(0,700)].join(' '));TF=new ML.TfIdf(PDOC);

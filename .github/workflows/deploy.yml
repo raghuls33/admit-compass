@@ -37,6 +37,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Stamp the asset URLs with this commit
+        # GitHub Pages serves everything with max-age=600 and the files expire
+        # independently, so a visitor can end up running cached code against
+        # fresh data. Pinning every asset URL to the commit sha keeps a page and
+        # the files it loads on the same version.
+        run: |
+          sed -i "s/AC_BUILD_SHA/${GITHUB_SHA:0:8}/g" index.html
+          grep -q "AC_BUILD_SHA" index.html && { echo "stamp failed"; exit 1; } || true
+          echo "stamped with ${GITHUB_SHA:0:8}"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
