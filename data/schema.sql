@@ -59,9 +59,15 @@ create unique index if not exists outcomes_one_per_device
 --
 -- NOTE for whoever maintains this: the Supabase project is shared with another
 -- application. Besides `outcomes` and `missing`, the public schema holds
--- `users`, `progress`, `attempts` and `leaderboard` (username, xp, rank),
--- which belong to that other app. `leaderboard` is empty and is reachable with
--- the publishable key, which looked at first like leftover template junk worth
--- dropping. It is not. Do not drop or alter those four tables from here, and do
--- not enable row-level security on them without checking whether the other
--- application relies on anonymous reads.
+-- `users`, `profiles`, `progress` and `attempts`, plus a `leaderboard` VIEW,
+-- all belonging to that other app. Do not drop or alter any of them from here.
+--
+-- `leaderboard` is a view, not a table, so neither DROP TABLE nor ALTER TABLE
+-- ... ENABLE ROW LEVEL SECURITY applies to it. It is owned by postgres with
+-- security_invoker unset, so it runs with owner rights and bypasses the RLS on
+-- `progress` and `profiles`: the publishable key can read every player's
+-- username, xp and rank. That is what a leaderboard is for, and the owner chose
+-- on 10 December 2026 to leave it that way and document the intent instead; the
+-- reasoning is recorded in a COMMENT on the view itself. Checked the same day:
+-- every table above has RLS enabled, and `users`, which holds password hashes,
+-- has RLS on with no policies at all, so it is unreachable with the public key.
