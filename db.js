@@ -21,7 +21,8 @@
     return {
       name: 'the shared database',
       async read(c) { const r = await fetch(base + c + '?select=*&limit=5000', { headers: h }); if (!r.ok) throw new Error(r.status); return r.json() },
-      async write(c, rec) { const r = await fetch(base + c, { method: 'POST', headers: { ...h, Prefer: 'return=minimal' }, body: JSON.stringify(rec) }); return r.ok }
+      /* 409 is the unique index refusing a report this device already made: not a failure, just a no-op. */
+      async write(c, rec) { const r = await fetch(base + c, { method: 'POST', headers: { ...h, Prefer: 'return=minimal' }, body: JSON.stringify(rec) }); return r.status === 409 ? 'dup' : r.ok }
     };
   }
 
@@ -73,7 +74,12 @@
       return this;
     },
     /* Every write also lands on this device, so nothing is lost when the network fails. */
-    async add(c, rec) { const ok = this.shared ? await this.backend.write(c, rec).catch(() => false) : false; await local.write(c, rec); return ok; },
+    async add(c, rec) {
+      const ok = this.shared ? await this.backend.write(c, rec).catch(() => false) : false;
+      /* A duplicate the database refused is not kept on the device either, or it would be counted locally. */
+      if (ok !== 'dup') await local.write(c, rec);
+      return ok;
+    },
     async all(c) {
       const mine = await local.read(c);
       if (!this.shared) return mine;

@@ -203,6 +203,9 @@ const STATE_NAME=Object.fromEntries(STATES);
 const OUTCOME_STATES=['admitted','waitlist','rejected'];
 let TRACK={};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* A random per-device id, so one device's repeat of the same report is recognised and collapsed
+   rather than counted twice. It identifies a browser, not a person, and is never shown to anyone. */
+function devId(){try{let d=localStorage.getItem('ac.dev');if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('ac.dev',d)}return d}catch(e){return 'nostore'}}
 let KNOWN={},UNI_MOI={},DATA=[],EXTRA=[],GER=null,gshown=25,P=null,SYL=[],NB=null,TF=null,PDOC=[],ENS=null,MU=null,METR=null,OUT=[],EV=[],seg='ready',shown=30,sylText='',db=null;
 const BLANK={country:'IN',field:'aids',scale:'cgpa10',grade:'',pass:5,years:4,ects:240,exp:0,moi:true,ielts:'',toefl:'',ger:0,gre:false,dmat:false,aps:'done',intake:'s',fee:99999,goals:[0,1],ex:false};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -250,13 +253,34 @@ $('#sylOut').addEventListener('change',e=>{const s=e.target.closest('select[data
 function doMap(){sylText=$('#syl').value;store.set('ac.syl',{t:sylText,cr:$('#crTot').value});SYL=mapCourses(sylText);renderSyl();run()}
 
 /* ---------- model ---------- */
+/* Reported outcomes are written by anyone with the public key, so they are filtered before training.
+   Three defences, in order: identical reports collapse to one; no single programme may contribute more
+   than PER_PROG_CAP reports; and the real reports together may not outweigh REAL_SHARE of the prior,
+   so no volume of submissions can swamp the simulated baseline. What was dropped is shown in the lab. */
+const PER_PROG_CAP=5,REAL_SHARE=0.25,BASE_W=15;
+function filterOutcomes(list){
+  const seen=new Set(),per={},kept=[];let dupes=0,capped=0;
+  for(const o of list){
+    if(!o||!Array.isArray(o.x)||o.x.length!==11)continue;
+    if(o.r!=='admitted'&&o.r!=='rejected')continue;
+    const k=o.pid+'|'+(o.dev||'?')+'|'+o.r+'|'+o.x.map(v=>(+v).toFixed(3)).join(',');
+    if(seen.has(k)){dupes++;continue}
+    seen.add(k);
+    per[o.pid]=(per[o.pid]||0)+1;
+    if(per[o.pid]>PER_PROG_CAP){capped++;continue}
+    kept.push(o);
+  }
+  return {kept,dupes,capped};
+}
 function trainModel(){
-  const tr=ML.makeSynthetic(4000,11),te=ML.makeSynthetic(1500,99);let X=tr.X.slice(),y=tr.y.slice(),w=tr.X.map(()=>1),nReal=0;
-  for(const o of OUT){if(o.x&&o.x.length===11&&(o.r==='admitted'||o.r==='rejected')){X.push(o.x);y.push(o.r==='admitted'?1:0);w.push(15);nReal++}}
+  const tr=ML.makeSynthetic(4000,11),te=ML.makeSynthetic(1500,99);let X=tr.X.slice(),y=tr.y.slice(),w=tr.X.map(()=>1);
+  const {kept,dupes,capped}=filterOutcomes(OUT),nReal=kept.length;
+  const budget=REAL_SHARE*tr.X.length,wReal=nReal?Math.min(BASE_W,budget/nReal):BASE_W;
+  for(const o of kept){X.push(o.x);y.push(o.r==='admitted'?1:0);w.push(wReal)}
   ENS=new ML.Ensemble(11,15).fit(X,y,w);
   MU=Array.from({length:11},(_,j)=>X.reduce((a,x)=>a+x[j],0)/X.length);
   const ps=te.X.map(x=>ENS.predict(x).p);
-  METR={auc:ML.auc(ps,te.y),brier:ML.brier(ps,te.y),cal:ML.calibration(ps,te.y),loss:ENS.members[0].loss,w:ENS.weights(),nReal,nSyn:tr.X.length,base:y.reduce((a,b)=>a+b,0)/y.length,
+  METR={auc:ML.auc(ps,te.y),brier:ML.brier(ps,te.y),cal:ML.calibration(ps,te.y),loss:ENS.members[0].loss,w:ENS.weights(),nReal,nSyn:tr.X.length,dupes,capped,wReal:+wReal.toFixed(1),base:y.reduce((a,b)=>a+b,0)/y.length,
         cov:ps.reduce((a,p,i)=>a,0)};
 }
 function simRanks(){
@@ -345,10 +369,14 @@ $('#list').addEventListener('click',async ev=>{
   b.closest('[data-track]').querySelectorAll('[data-s]').forEach(c=>c.setAttribute('aria-pressed',TRACK[id]===c.dataset.s));
   const msg=document.querySelector(`[data-msg="${id}"]`);
   if(now&&OUTCOME_STATES.includes(now)){
-    const rec={pid:id,r:now==='waitlist'?'waitlist':now,x:e.vec.map(v=>+(+v).toFixed(4)),p:+e.p.toFixed(3),ts:Date.now()};
+    const rec={pid:id,r:now==='waitlist'?'waitlist':now,x:e.vec.map(v=>+(+v).toFixed(4)),p:+e.p.toFixed(3),ts:Date.now(),dev:devId()};
+    const chips=b.closest('[data-track]');
+    if(chips.dataset.busy)return; chips.dataset.busy='1';
     OUT.push(rec);
-    const shared=await ACDB.add('outcomes',rec);
-    if(msg)msg.textContent=shared?'Saved, and shared with everyone. Retraining…':'Saved on this device. Retraining…';
+    let shared;
+    try{shared=await ACDB.add('outcomes',rec)}finally{delete chips.dataset.busy}
+    if(msg)msg.textContent=shared==='dup'?'You have already reported this one, so it was not counted twice.'
+      :shared?'Saved, and shared with everyone. Retraining…':'Saved on this device. Retraining…';
     setTimeout(()=>{trainModel();renderMatches();renderLab()},50);
   } else if(msg) msg.textContent=now?`Saved as ${STATE_NAME[now].toLowerCase()}.`:'Cleared.';
   renderTiles();});
@@ -366,7 +394,9 @@ function renderLab(){
   const cal=`<svg viewBox="0 0 200 180" width="100%" style="max-width:260px" role="img" aria-label="Calibration: predicted chance against observed admit rate"><line x1="30" y1="160" x2="180" y2="10" stroke="var(--line)" stroke-dasharray="3 3"/><rect x="30" y="10" width="150" height="150" fill="none" stroke="var(--line)"/>${pts}<text x="30" y="176">predicted</text><text x="2" y="14">seen</text></svg>`;
   const mxw=Math.max(...Array.from(m.w).map(Math.abs),...ML.PRIOR.map(Math.abs));
   const wb=W.map((f,j)=>`<div class="brow"><span>${esc(f[1])}</span><div class="track"><div class="fill${m.w[j]<0?' n':''}" style="width:${Math.abs(m.w[j])/mxw*100}%"></div></div><span class="num">${m.w[j].toFixed(2)}</span></div>`).join('');
-  $('#lab').innerHTML=`<div class="tiles"><div class="tile"><b>${m.auc.toFixed(2)}</b><span>AUC on 1,500 held-out simulated applicants</span></div><div class="tile"><b>${m.brier.toFixed(3)}</b><span>Brier score (lower is better)</span></div><div class="tile"><b>${m.nSyn.toLocaleString()}</b><span>simulated training applicants</span></div><div class="tile"><b>${m.nReal}</b><span>real outcomes reported${ACDB.shared?'':' (this device only)'}</span></div></div>
+  $('#lab').innerHTML=`<div class="tiles"><div class="tile"><b>${m.auc.toFixed(2)}</b><span>AUC on 1,500 held-out simulated applicants</span></div><div class="tile"><b>${m.brier.toFixed(3)}</b><span>Brier score (lower is better)</span></div><div class="tile"><b>${m.nSyn.toLocaleString()}</b><span>simulated training applicants</span></div><div class="tile"><b>${m.nReal}</b><span>real outcomes counted${ACDB.shared?'':' (this device only)'}</span></div></div>
+  ${(m.dupes||m.capped)?`<p class="mini">Filtered before training: ${m.dupes} repeat${m.dupes===1?'':'s'} of a report already made, ${m.capped} beyond the ${PER_PROG_CAP}-report limit for a single programme. Anyone can write to the shared database, so reports are de-duplicated and capped rather than trusted.</p>`:''}
+  ${m.nReal&&m.wReal<BASE_W?`<p class="mini warn">Real reports now outweigh a quarter of the simulated baseline, so each one is counted as ${m.wReal} simulated applicants instead of ${BASE_W}. This keeps a flood of submissions from replacing the prior outright.</p>`:''}
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="card"><h3>Learned weights</h3><p class="mini">Bars point the way each feature moves your chance. Red lowers it.</p><div class="bars">${wb}</div></div>
   <div class="card"><h3>Training loss</h3>${loss}<h3 style="margin-top:14px">Calibration</h3><p class="mini">Points near the dashed line mean a 60% prediction is admitted about 60% of the time.</p>${cal}</div></div>
   <div class="card sec"><h3>How it works</h3><ol class="mini" style="margin:0;padding-left:18px;display:grid;gap:6px"><li><b>Rules first.</b> Hard gates (minimum grade, ECTS, GRE, English proof, subject credits, deadline) decide whether you are blocked. They are deterministic and each one shows its reason. Where a university has told us in writing that a credit shortfall can be made up after enrolling, the programme is listed as <b>conditional admission</b> rather than blocked, with that university's own wording attached.</li><li><b>Subject mapping.</b> A multinomial Naive Bayes model with bigram features labels each course. Your corrections are learned with extra weight.</li><li><b>Similarity.</b> TF-IDF vectors compare your syllabus with each programme description. The percentile rank feeds the model.</li><li><b>Chance.</b> A bootstrap ensemble of 15 logistic regressions, trained by Adam with L2 regularisation, scores eleven features. The 10th and 90th percentile of the ensemble gives the range.</li><li><b>Learning.</b> Until real outcomes exist the models train on ${m.nSyn.toLocaleString()} simulated applicants drawn from an expert prior. Each reported outcome counts as 15 simulated ones, so the model drifts toward reality as reports arrive.</li></ol><p class="mini warn">Honest limit: with no real outcomes yet, the AUC measures how well the model recovers the prior, not real committees. Treat chances as a ranking aid.</p></div>`;
