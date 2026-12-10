@@ -9,6 +9,17 @@
 (function (g) {
   'use strict';
   const CFG = g.AC_CONFIG || {};
+
+  /* A Supabase project on the free tier pauses after about a week without traffic, and a paused
+     project does not refuse a connection, it just never answers. Without a deadline the page would
+     hang on startup waiting for it. Every request is given one, so a sleeping database costs a few
+     seconds once rather than a broken page. */
+  const MS = { init: 6000, read: 8000, write: 8000 };
+  async function timed(url, opts, ms) {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+    try { return await fetch(url, { ...opts, signal: c.signal }); }
+    finally { clearTimeout(t); }
+  }
   const local = {
     name: 'this device',
     async read(c) { try { return JSON.parse(localStorage.getItem('ac.db.' + c) || '[]') } catch (e) { return [] } },
@@ -20,9 +31,9 @@
     const h = { apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey, 'Content-Type': 'application/json' };
     return {
       name: 'the shared database',
-      async read(c) { const r = await fetch(base + c + '?select=*&limit=5000', { headers: h }); if (!r.ok) throw new Error(r.status); return r.json() },
+      async read(c, ms) { const r = await timed(base + c + '?select=*&limit=5000', { headers: h }, ms || MS.read); if (!r.ok) throw new Error(r.status); return r.json() },
       /* 409 is the unique index refusing a report this device already made: not a failure, just a no-op. */
-      async write(c, rec) { const r = await fetch(base + c, { method: 'POST', headers: { ...h, Prefer: 'return=minimal' }, body: JSON.stringify(rec) }); return r.status === 409 ? 'dup' : r.ok }
+      async write(c, rec) { const r = await timed(base + c, { method: 'POST', headers: { ...h, Prefer: 'return=minimal' }, body: JSON.stringify(rec) }, MS.write); return r.status === 409 ? 'dup' : r.ok }
     };
   }
 
@@ -67,14 +78,30 @@
     backend: local, shared: false,
     async init() {
       try {
-        if (CFG.supabase && CFG.supabase.url) { this.backend = supabase(CFG.supabase); await this.backend.read('outcomes'); this.shared = true; }
+        if (CFG.supabase && CFG.supabase.url) { this.backend = supabase(CFG.supabase); await this.backend.read('outcomes', MS.init); this.shared = true; }
         else if (CFG.firebase && CFG.firebase.projectId) { this.backend = firestore(CFG.firebase); await this.backend.read('outcomes'); this.shared = true; }
         else { const a = await artifact(); if (a) { this.backend = a; this.shared = true; } }
-      } catch (e) { this.backend = local; this.shared = false; }
+      } catch (e) {
+        /* Tell the difference between a database that said no and one that never answered: the second
+           is what a paused free-tier project looks like, and it is the one that comes back by itself. */
+        this.remote = CFG.supabase && CFG.supabase.url ? supabase(CFG.supabase) : null;
+        this.offline = (e && e.name === 'AbortError') ? 'asleep' : 'unreachable';
+        this.backend = local; this.shared = false;
+      }
       return this;
+    },
+    /* A paused project wakes on the first request that reaches it, so a later attempt can succeed
+       where startup failed. Retried at most once a minute, and never in a way that blocks the page. */
+    async retry() {
+      if (this.shared || !this.remote) return false;
+      if (Date.now() - (this._last || 0) < 60000) return false;
+      this._last = Date.now();
+      try { await this.remote.read('outcomes', MS.init); this.backend = this.remote; this.shared = true; this.offline = null; return true; }
+      catch (e) { return false; }
     },
     /* Every write also lands on this device, so nothing is lost when the network fails. */
     async add(c, rec) {
+      if (!this.shared) await this.retry();
       const ok = this.shared ? await this.backend.write(c, rec).catch(() => false) : false;
       /* A duplicate the database refused is not kept on the device either, or it would be counted locally. */
       if (ok !== 'dup') await local.write(c, rec);

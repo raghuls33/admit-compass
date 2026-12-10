@@ -376,7 +376,8 @@ $('#list').addEventListener('click',async ev=>{
     let shared;
     try{shared=await ACDB.add('outcomes',rec)}finally{delete chips.dataset.busy}
     if(msg)msg.textContent=shared==='dup'?'You have already reported this one, so it was not counted twice.'
-      :shared?'Saved, and shared with everyone. Retraining…':'Saved on this device. Retraining…';
+      :shared?'Saved, and shared with everyone. Retraining…'
+      :'Saved on this device only, because the shared database is not answering. Retraining…';
     setTimeout(()=>{trainModel();renderMatches();renderLab()},50);
   } else if(msg) msg.textContent=now?`Saved as ${STATE_NAME[now].toLowerCase()}.`:'Cleared.';
   renderTiles();});
@@ -395,6 +396,7 @@ function renderLab(){
   const mxw=Math.max(...Array.from(m.w).map(Math.abs),...ML.PRIOR.map(Math.abs));
   const wb=W.map((f,j)=>`<div class="brow"><span>${esc(f[1])}</span><div class="track"><div class="fill${m.w[j]<0?' n':''}" style="width:${Math.abs(m.w[j])/mxw*100}%"></div></div><span class="num">${m.w[j].toFixed(2)}</span></div>`).join('');
   $('#lab').innerHTML=`<div class="tiles"><div class="tile"><b>${m.auc.toFixed(2)}</b><span>AUC on 1,500 held-out simulated applicants</span></div><div class="tile"><b>${m.brier.toFixed(3)}</b><span>Brier score (lower is better)</span></div><div class="tile"><b>${m.nSyn.toLocaleString()}</b><span>simulated training applicants</span></div><div class="tile"><b>${m.nReal}</b><span>real outcomes counted${ACDB.shared?'':' (this device only)'}</span></div></div>
+  ${ACDB.shared?'':`<p class="mini warn">The shared database is ${ACDB.offline==='asleep'?'asleep. A free Supabase project pauses after about a week without traffic and wakes on the next request that reaches it, so this usually clears itself':'not reachable'}. Reports you make are kept on this device and the model trains on them here, but nobody else sees them and you are not seeing theirs. The page retries in the background.</p>`}
   ${(m.dupes||m.capped)?`<p class="mini">Filtered before training: ${m.dupes} repeat${m.dupes===1?'':'s'} of a report already made, ${m.capped} beyond the ${PER_PROG_CAP}-report limit for a single programme. Anyone can write to the shared database, so reports are de-duplicated and capped rather than trusted.</p>`:''}
   ${m.nReal&&m.wReal<BASE_W?`<p class="mini warn">Real reports now outweigh a quarter of the simulated baseline, so each one is counted as ${m.wReal} simulated applicants instead of ${BASE_W}. This keeps a flood of submissions from replacing the prior outright.</p>`:''}
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="card"><h3>Learned weights</h3><p class="mini">Bars point the way each feature moves your chance. Red lowers it.</p><div class="bars">${wb}</div></div>
@@ -434,7 +436,7 @@ async function reportMissing(){
   if(!u||!p){$('#mMsg').textContent='Enter both the university and the programme.';return}
   const rec={u:u.slice(0,120),p:p.slice(0,160),ts:Date.now()};
   const shared=await ACDB.add('missing',rec);
-  $('#mMsg').textContent=shared?'Thanks. Reported, and it will be added by hand.':'Thanks. Saved on this device; it will be sent once a shared database is configured.';
+  $('#mMsg').textContent=shared?'Thanks. Reported, and it will be added by hand.':'Thanks, saved on this device. The shared database is not answering right now, so this report has not reached anyone else yet.';
   $('#mUni').value='';$('#mProg').value='';
 }
 /* ---------- routing and start ---------- */
