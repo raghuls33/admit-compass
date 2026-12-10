@@ -82,7 +82,7 @@ th{font-weight:600;color:var(--mut);font-size:12px;text-transform:uppercase;lett
 @supports ((-webkit-background-clip:text) or (background-clip:text)){@media screen{.tile b{background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}}}
 .tile span{color:var(--mut);font-size:13px}
 .pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;border:1px solid currentColor}
-.pill.ready{color:var(--ok)}.pill.action{color:var(--warn)}.pill.blocked{color:var(--bad)}.pill.closed{color:var(--mut)}
+.pill.ready{color:var(--ok)}.pill.action{color:var(--warn)}.pill.conditional{color:var(--acc2)}.pill.blocked{color:var(--bad)}.pill.closed{color:var(--mut)}
 .pg{border-radius:18px;margin-bottom:10px;transition:border-color .2s}
 .pg:hover{border-color:var(--acc)}
 .pg>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:14px;padding:14px 18px;align-items:center}
@@ -98,7 +98,7 @@ th{font-weight:600;color:var(--mut);font-size:12px;text-transform:uppercase;lett
 .det{padding:0 18px 18px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .ck{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:14px}
 .ck li{display:grid;grid-template-columns:18px 1fr;gap:6px}
-.ck .ok{color:var(--ok)}.ck .bad{color:var(--bad)}.ck .act{color:var(--warn)}.ck .info{color:var(--mut)}
+.ck .ok{color:var(--ok)}.ck .bad{color:var(--bad)}.ck .act{color:var(--warn)}.ck .cond{color:var(--acc2)}.ck .info{color:var(--mut)}
 .ck span{color:var(--ink)}
 .mini{font-size:13px;color:var(--mut)}
 svg text{fill:var(--mut);font:11px var(--mono)}
@@ -158,7 +158,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-
 <article class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg><h3>3. Rules decide eligibility</h3><p>Minimum grade, ECTS, GRE, English proof, subject credits and deadlines are checked one by one, each with a reason.</p></article>
 <article class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></svg><h3>4. The model ranks your chances</h3><p>An ensemble of logistic regressions gives a percentage and a range, and learns from outcomes people report.</p></article></div></section>
 <section class="sec" aria-labelledby="hf"><h2 id="hf">What is inside</h2><div class="feats sec">
-<article class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><h3>Transparent rules</h3><p>Every blocked or open verdict lists the exact rule behind it, such as a missing GRE or a closed deadline.</p></article>
+<article class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><h3>Transparent rules</h3><p>Every verdict lists the exact rule behind it, such as a missing GRE or a closed deadline — including the universities that admit you while short and let you make the credits up afterwards.</p></article>
 <article class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><h3>Uncertainty ranges</h3><p>Fifteen bootstrap models give an 80% interval, so a 40 to 70% estimate is not shown as a false 55%.</p></article>
 <article class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Intake and deadlines</h3><p>Summer 2027 and Winter 2027/28 deadlines are checked against today's date.</p></article>
 <article class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 0114 0M12 12l4-4M3 12h2M19 12h2"/></svg><h3>Learns from outcomes</h3><p>Reported admits and rejections retrain the model, each counting as fifteen simulated applicants.</p></article></div></section>
@@ -274,7 +274,7 @@ function run(){
     const ev=evaluate(x,{g,AE,haveSyl});ev.i=i;ev.moi=moiVerdict(x);ev.sim=sims?sims[i]:0.5;ev.vec=featureVec(ev,ev.sim);const pr=ENS.predict(ev.vec);ev.pr=pr;
     ev.pass=okGoal&&okIntake&&okFee;
     ev.why=[okGoal?null:'goal subjects',okIntake?null:(P.intake==='s'?'no summer intake':'no winter intake'),okFee?null:'fee limit'].filter(Boolean);
-    ev.p=ev.st==="blocked"?Math.min(pr.p,0.05):Math.min(0.92,pr.p);ev.lo=Math.min(ev.p,pr.lo);ev.hi=ev.st==="blocked"?Math.min(0.06,pr.hi):Math.min(0.95,pr.hi);EV.push(ev)}
+    ev.p=ev.st==="blocked"?Math.min(pr.p,0.05):ev.st==="conditional"?Math.min(pr.p,0.55):Math.min(0.92,pr.p);ev.lo=Math.min(ev.p,pr.lo);ev.hi=ev.st==="blocked"?Math.min(0.06,pr.hi):ev.st==="conditional"?Math.min(0.7,pr.hi):Math.min(0.95,pr.hi);EV.push(ev)}
   $('#calc').innerHTML=g==null?'Enter a grade within your scale.':`Your German grade equivalent is <b>${g.toFixed(1)}</b> (Bavarian formula), degree ${P.ects} ECTS.`;
   $('#exBanner').innerHTML=P.ex?'<div class="banner"><b>Example profile.</b> This is a sample applicant with a CGPA of 8.0. Change any field and your own numbers replace it.</div>':'';
   renderMatches();renderLab();
@@ -285,7 +285,7 @@ const CONF={verified:' <span class="pill ready" title="Entry rules confirmed by 
  partial:' <span class="pill action" title="The listing names more credit rules than the engine captured">rules incomplete</span>',
  missing:' <span class="pill action" title="The listing names credit rules the engine did not capture">rules not captured</span>',
  none:''};
-const SEGS=[['ready','Ready to apply'],['action','Needs an action'],['blocked','Blocked by a rule'],['closed','Deadline passed']];
+const SEGS=[['ready','Ready to apply'],['action','Needs an action'],['conditional','Conditional admission'],['blocked','Blocked by a rule'],['closed','Deadline passed']];
 const SEG_NAME=Object.fromEntries(SEGS.concat([['mine','On your list']]));
 const inFilter=e=>e.pass||$('#showAll').checked;
 function renderTiles(){
@@ -319,12 +319,12 @@ function renderMatches(){
       :'<p class="mut">No programmes in this group. Try another group or broaden your goals.</p>');
   const left=Math.max(0,L.length-shown);$('#more').hidden=left===0;$('#more').textContent=`Show more (${left} left)`;
 }
-function card(e){const x=e.x,pc=Math.round(e.p*100),top=e.C.find(c=>c[0]==='bad')||e.C.find(c=>c[0]==='act');
+function card(e){const x=e.x,pc=Math.round(e.p*100),top=e.C.find(c=>c[0]==='bad')||e.C.find(c=>c[0]==='cond')||e.C.find(c=>c[0]==='act');
   return`<details class="pg" data-i="${e.i}"><summary><div><h3>${esc(x.p)}</h3><div class="sub">${esc(x.u)} · ${esc(x.c)} · ${x.fee===0?'no tuition':x.fee?x.fee+' EUR per semester':x.priv?'private':'tuition unknown'}</div><div class="sub"><span class="pill ${e.st}">${SEG_NAME[e.st]}</span>${e.pass?'':' <span class="pill closed">outside your '+esc(e.why.join(' and '))+'</span>'}${TRACK[x.id]?' <span class="pill '+(TRACK[x.id]==='rejected'?'blocked':TRACK[x.id]==='admitted'?'ready':'action')+'">'+esc(STATE_NAME[TRACK[x.id]])+'</span>':''}${e.moi==='yes'?' <span class="pill ready">MOI accepted</span>':e.moi==='no'?' <span class="pill blocked">MOI refused</span>':''}${CONF[e.conf]} ${top?esc(top[1]):''}</div></div>
   <div class="chance"><b>${pc}%</b><small>${BAND(e.p)} · ${Math.round(e.lo*100)}–${Math.round(e.hi*100)}%</small><div class="range"><i style="left:${e.lo*100}%;width:${Math.max(1,(e.hi-e.lo)*100)}%"></i><u style="left:calc(${e.p*100}% - 1px)"></u></div></div></summary><div class="det" data-det></div></details>`}
 function detail(el){
   if(el.dataset.done)return;el.dataset.done=1;const e=EV.find(v=>v.i===+el.closest('.pg').dataset.i);if(!e)return;const x=e.x;
-  const IC={ok:'✓',bad:'✕',act:'!',info:'·'},w=METR.w;
+  const IC={ok:'✓',bad:'✕',act:'!',cond:'~',info:'·'},w=METR.w;
   const contrib=ML.FEATURES.map((f,j)=>j?[f[1],w[j]*(e.vec[j]-MU[j])]:null).filter(Boolean).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,6);
   const mxc=Math.max(...contrib.map(c=>Math.abs(c[1])),.01);
   const sim=TF?TF.similar(e.i,4):[];
@@ -369,7 +369,7 @@ function renderLab(){
   $('#lab').innerHTML=`<div class="tiles"><div class="tile"><b>${m.auc.toFixed(2)}</b><span>AUC on 1,500 held-out simulated applicants</span></div><div class="tile"><b>${m.brier.toFixed(3)}</b><span>Brier score (lower is better)</span></div><div class="tile"><b>${m.nSyn.toLocaleString()}</b><span>simulated training applicants</span></div><div class="tile"><b>${m.nReal}</b><span>real outcomes reported${ACDB.shared?'':' (this device only)'}</span></div></div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="card"><h3>Learned weights</h3><p class="mini">Bars point the way each feature moves your chance. Red lowers it.</p><div class="bars">${wb}</div></div>
   <div class="card"><h3>Training loss</h3>${loss}<h3 style="margin-top:14px">Calibration</h3><p class="mini">Points near the dashed line mean a 60% prediction is admitted about 60% of the time.</p>${cal}</div></div>
-  <div class="card sec"><h3>How it works</h3><ol class="mini" style="margin:0;padding-left:18px;display:grid;gap:6px"><li><b>Rules first.</b> Hard gates (minimum grade, ECTS, GRE, English proof, subject credits, deadline) decide whether you are blocked. They are deterministic and each one shows its reason.</li><li><b>Subject mapping.</b> A multinomial Naive Bayes model with bigram features labels each course. Your corrections are learned with extra weight.</li><li><b>Similarity.</b> TF-IDF vectors compare your syllabus with each programme description. The percentile rank feeds the model.</li><li><b>Chance.</b> A bootstrap ensemble of 15 logistic regressions, trained by Adam with L2 regularisation, scores eleven features. The 10th and 90th percentile of the ensemble gives the range.</li><li><b>Learning.</b> Until real outcomes exist the models train on ${m.nSyn.toLocaleString()} simulated applicants drawn from an expert prior. Each reported outcome counts as 15 simulated ones, so the model drifts toward reality as reports arrive.</li></ol><p class="mini warn">Honest limit: with no real outcomes yet, the AUC measures how well the model recovers the prior, not real committees. Treat chances as a ranking aid.</p></div>`;
+  <div class="card sec"><h3>How it works</h3><ol class="mini" style="margin:0;padding-left:18px;display:grid;gap:6px"><li><b>Rules first.</b> Hard gates (minimum grade, ECTS, GRE, English proof, subject credits, deadline) decide whether you are blocked. They are deterministic and each one shows its reason. Where a university has told us in writing that a credit shortfall can be made up after enrolling, the programme is listed as <b>conditional admission</b> rather than blocked, with that university's own wording attached.</li><li><b>Subject mapping.</b> A multinomial Naive Bayes model with bigram features labels each course. Your corrections are learned with extra weight.</li><li><b>Similarity.</b> TF-IDF vectors compare your syllabus with each programme description. The percentile rank feeds the model.</li><li><b>Chance.</b> A bootstrap ensemble of 15 logistic regressions, trained by Adam with L2 regularisation, scores eleven features. The 10th and 90th percentile of the ensemble gives the range.</li><li><b>Learning.</b> Until real outcomes exist the models train on ${m.nSyn.toLocaleString()} simulated applicants drawn from an expert prior. Each reported outcome counts as 15 simulated ones, so the model drifts toward reality as reports arrive.</li></ol><p class="mini warn">Honest limit: with no real outcomes yet, the AUC measures how well the model recovers the prior, not real committees. Treat chances as a ranking aid.</p></div>`;
 }
 
 /* ---------- carrying a visitor's data between devices, with no account ---------- */

@@ -673,7 +673,8 @@
     ]
    ],
    "act": "Needs a first degree of 210 ECTS. At least 50 ECTS across mathematics, computer science and artificial intelligence combined, of which at least 10 ECTS in artificial intelligence. Applicants short of 210 ECTS are asked to earn 30 extra ECTS before registering for the master thesis.",
-   "note": "Heilbronn Applied Artificial Intelligence, from the programme's own admission page: the 50 ECTS rule covers maths, computer science and AI together, not mathematics alone."
+   "note": "Heilbronn Applied Artificial Intelligence, from the programme's own admission page: the 50 ECTS rule covers maths, computer science and AI together, not mathematics alone.",
+   "makeup": "Heilbronn asks applicants short of 210 ECTS to earn 30 extra ECTS before registering for the master thesis."
   },
   "1618": {
    "moi": "yes",
@@ -840,7 +841,8 @@
     ]
    ],
    "act": "Needs a bachelor of at least 210 ECTS in AI, data science, computer science, mathematics, engineering or computational linguistics. The examination regulations allow an exception down to 180 ECTS, but THI's own master application page states plainly that 180 ECTS cannot be admitted, so treat 210 as the real gate and ask the faculty before applying if you are short. A practical semester can be credited with up to 30 ECTS.",
-   "note": "THI Artificial Intelligence, from the study and examination regulations of 06.11.2023 and the university's master application FAQ: 210 ECTS in a listed field plus an aptitude procedure."
+   "note": "THI Artificial Intelligence, from the study and examination regulations of 06.11.2023 and the university's master application FAQ: 210 ECTS in a listed field plus an aptitude procedure.",
+   "makeup": "THI's examination regulations allow an exception down to 180 ECTS, but THI's own master application page says plainly that 180 ECTS cannot be admitted, so ask the faculty before relying on it."
   },
   "1155": {
    "reqs": [
@@ -908,7 +910,8 @@
     ]
    ],
    "act": "210 ECTS is the gate, and uni-assist does the conversion, so your own estimate of your credits is not the figure used. If the assessment comes out at 180, you can still be admitted on condition that you make up the missing credits from modules of their BSc Applied Computer Science before you register for the master thesis. There is no minimum grade and no interview: where there are more applicants than places, selection is by points, up to 60 for the final grade, up to 25 for subject fit and up to 15 for professional practice and projects. No tuition fees, only the semester contribution, which includes a transport ticket for all of Thuringia. Apply through uni-assist, never directly to the department.",
-   "note": "FH Erfurt Software Engineering, confirmed by the department's standard reply (Sekretariat Angewandte Informatik, 9 December 2026). MOI accepted as proof of English at B2; the final call on an individual certificate rests with the student admissions office."
+   "note": "FH Erfurt Software Engineering, confirmed by the department's standard reply (Sekretariat Angewandte Informatik, 9 December 2026). MOI accepted as proof of English at B2; the final call on an individual certificate rests with the student admissions office.",
+   "makeup": "FH Erfurt admits applicants assessed at 180 ECTS on condition that the missing credits are made up from modules of their BSc Applied Computer Science before registering for the master's thesis."
   },
   "295": {
    "moi": "yes",
@@ -1014,7 +1017,8 @@
     ]
    ],
    "act": "A bachelor of at least 180 ECTS, of which about 120 ECTS must be computer-science core competencies. Their master is only 90 ECTS, so a 180-ECTS bachelor leaves you 30 ECTS short of the 300 Europe expects; the programme lets you earn those 30 ECTS at Kiel during the master, so it is not a reason to be rejected. English proof is not spelled out, so ask before relying on an MOI letter.",
-   "note": "Kiel UAS Computer Science, from the programme's own master FAQ. MOI not explicitly confirmed."
+   "note": "Kiel UAS Computer Science, from the programme's own master FAQ. MOI not explicitly confirmed.",
+   "makeup": "Kiel UAS lets a 180-ECTS applicant earn the remaining 30 ECTS at Kiel during the master, so the shortfall is a condition rather than a rejection."
   },
   "660": {
    "moi": "maybe",
@@ -1084,7 +1088,8 @@
     ]
    ],
    "act": "65 ECTS across four separate areas, checked individually. If you are short, the selection committee can admit you on condition that you complete the missing modules within two semesters, and your enrolment lapses if the proof is not delivered within a year and the delay is your fault. On language: without a German school-leaving qualification or a German bachelor you normally need German at C1, but for Informatik English at C1 is accepted instead, evidenced by a certificate from the Leibniz Language Centre's accepted list. An MOI letter is not on that list, so ask the Language Centre before you count on it. The non-EU deadlines are strict: 30 November for the summer semester, 31 May for winter.",
-   "note": "Leibniz University Hannover Computer Science, from the Zugangsordnung published in the Verkuendungsblatt of 25 March 2024 (02/2024), Sections 2 to 4 and Annex 1."
+   "note": "Leibniz University Hannover Computer Science, from the Zugangsordnung published in the Verkuendungsblatt of 25 March 2024 (02/2024), Sections 2 to 4 and Annex 1.",
+   "makeup": "The selection committee at Leibniz Hannover can admit you on condition that the missing modules are completed within two semesters; enrolment lapses if the proof is not delivered within a year and the delay is your fault."
   }
  },
  "UNI_MOI": {

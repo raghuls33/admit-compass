@@ -107,6 +107,11 @@ function moiVerdict(x) {
 function evaluate(x, ctx) {
   const { g, AE, haveSyl } = ctx, C = [], K = KNOWN[x.id] || {}, CO = COUNTRIES[P.country] || {};
   const fit = FIELD_FIT(x), F = FIELDS[P.field] || { n: '', kw: [] };
+  /* Several universities admit an applicant who is short on credits and let the gap be closed after enrolling.
+     Where K.makeup records that route in the university's own words, a credit shortfall is a condition to meet,
+     not a rejection, so it is reported as 'cond' and the programme lands in "Conditional admission" rather than
+     "Blocked by a rule". Without K.makeup nothing changes and a shortfall still blocks. */
+  const MK = K.makeup || null, short = m => MK ? ['cond', `${m}. ${MK}`] : ['bad', m];
   C.push(fit === 'fit' ? ['ok', `${F.n} fits this subject`] : fit === 'rel' ? ['act', 'Neighbouring subject: check required modules'] : ['bad', `Subject differs from ${F.n}`]);
   const DG = K.degs || x.degs;
   if (DG && DG.length) {
@@ -125,7 +130,7 @@ function evaluate(x, ctx) {
     if (!haveSyl) { C.push(['act', `Needs ${n} ECTS in ${GATE_NAME[a] || a}: map your syllabus to check`]); continue; }
     const have = Math.round((GATE_SUM[a] || (() => 0))(AE));
     covs.push(Math.min(1, have / n));
-    C.push(have >= n ? ['ok', `${have} ECTS ${GATE_NAME[a]} meets ${n}, confirmed by the university`] : ['bad', `Needs ${n} ECTS in ${GATE_NAME[a]}, your syllabus maps to ${have} (confirmed by the university)`]);
+    C.push(have >= n ? ['ok', `${have} ECTS ${GATE_NAME[a]} meets ${n}, confirmed by the university`] : short(`Needs ${n} ECTS in ${GATE_NAME[a]}, your syllabus maps to ${have} (confirmed by the university)`));
   }
   /* K.reqs holds a university's full published list: [[areas|null, minECTS, label]].
      areas null means the areas here cannot separate it, so it is shown as a check rather than scored. */
@@ -134,7 +139,7 @@ function evaluate(x, ctx) {
     if (!haveSyl) { C.push(['act', `Needs ${n} ECTS in ${label}: map your syllabus to check`]); continue; }
     const have = Math.round(areas.reduce((s, k) => s + (AE[k] || 0), 0));
     covs.push(Math.min(1, have / n));
-    C.push(have >= n ? ['ok', `${have} ECTS ${label} meets ${n}`] : ['bad', `${label}: needs ${n} ECTS, your syllabus maps to ${have}`]);
+    C.push(have >= n ? ['ok', `${have} ECTS ${label} meets ${n}`] : short(`${label}: needs ${n} ECTS, your syllabus maps to ${have}`));
   }
   for (const [a, n] of parsed) {
     if (!haveSyl) { C.push(['act', `The listing mentions ${n} ECTS in ${GATE_NAME[a] || a}: map your syllabus and check it on the programme page`]); continue; }
@@ -150,7 +155,7 @@ function evaluate(x, ctx) {
   const ue = +P.ects || 180;
   /* A confirmed total-credit gate overrides the listing's. */
   const E1 = K.e1 !== undefined ? K.e1 : x.e1, E2 = K.e2 !== undefined ? K.e2 : x.e2;
-  if (E1) { if (ue >= E1) C.push(['ok', `${ue} ECTS meets ${E1}`]); else if (E2 && ue >= E2) C.push(['act', `${ue} ECTS: accepted only with extra credits (asks ${E1})`]); else C.push(['bad', `${ue} ECTS is below the ${E1} required`]); }
+  if (E1) { if (ue >= E1) C.push(['ok', `${ue} ECTS meets ${E1}`]); else if (E2 && ue >= E2) C.push([MK ? 'cond' : 'act', MK ? `${ue} ECTS is below the ${E1} asked, but ${E2} is enough to be admitted. ${MK}` : `${ue} ECTS: accepted only with extra credits (asks ${E1})`]); else C.push(short(`${ue} ECTS is below the ${E1} required`)); }
   let engOk = 0;
   if (/English/.test(x.lang)) {
     const lv = engLevel(), need = CEF[x.cefr] ?? 4, i = +P.ielts, t = +P.toefl;
@@ -171,7 +176,9 @@ function evaluate(x, ctx) {
       engOk = m[0] === 'ok' ? 1 : 0;
     } else C.push(['act', `English test needed: ${x.notest || 'IELTS / TOEFL'}`]);
   } else engOk = 1;
-  if (x.gl) { const need = LV.indexOf(x.gl); if (P.ger < need) C.push(x.gp ? (K.gerlate ? ['act', `German ${x.gl} needed, can be submitted by the end of enrolment`] : ['bad', `German ${x.gl} certificate required`]) : ['info', `German ${x.gl} recommended`]); else C.push(['ok', `German ${x.gl} met`]); }
+  /* A confirmed German-language rule overrides the listing's: K.gl null means the university accepts English instead. */
+  const GL = K.gl !== undefined ? K.gl : x.gl;
+  if (GL) { const need = LV.indexOf(GL); if (P.ger < need) C.push(x.gp ? (K.gerlate ? ['act', `German ${GL} needed, can be submitted by the end of enrolment`] : ['bad', `German ${GL} certificate required`]) : ['info', `German ${GL} recommended`]); else C.push(['ok', `German ${GL} met`]); }
   const W = x.wv || {}, gr = W.gre || x.gre; let greMiss = 0;
   if (gr === 'req') {
     const cd = W.gre_cond || 'all', who = greWho(cd), need = greNeeded(cd, g);
@@ -194,7 +201,8 @@ function evaluate(x, ctx) {
   const dls = dlState(x); C.push(dls);
   C.push(['info', x.rt === 'vpd' ? 'Get a VPD from uni-assist, then apply in the university portal' : x.rt === 'ua' ? 'Apply through uni-assist' : 'Apply directly to the university']);
   if (x.fee == null) C.push(['act', x.priv ? 'Private university: tuition charged, check the website' : 'Tuition not stated: check the fee']);
-  const st = C.some(c => c[0] === 'bad') ? 'blocked' : dls[0] === 'closed' ? 'closed' : C.some(c => c[0] === 'act') ? 'action' : 'ready';
+  const st = C.some(c => c[0] === 'bad') ? 'blocked' : dls[0] === 'closed' ? 'closed'
+    : C.some(c => c[0] === 'cond') ? 'conditional' : C.some(c => c[0] === 'act') ? 'action' : 'ready';
   /* features for the ML model */
   const core = (/AI|Data|Computer/.test(x.tags.join(' '))) ? Math.min(1, (AE.tcs + AE.prog + AE.ai + AE.data) / 60) : (/Electrical|Robotics/.test(x.tags.join(' '))) ? Math.min(1, (AE.elec + AE.math) / 50) : 0.6;
   const subj = !haveSyl ? 0.5 : covs.length ? covs.reduce((a, b) => a + b, 0) / covs.length : core;
