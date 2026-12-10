@@ -53,3 +53,15 @@ update outcomes set dev = 'legacy-' || id::text where dev is null;
 
 create unique index if not exists outcomes_one_per_device
   on outcomes (pid, dev);
+
+-- Applied to the live project on 10 December 2026, along with the removal of
+-- three test rows left over from development.
+--
+-- NOTE for whoever maintains this: the Supabase project is shared with another
+-- application. Besides `outcomes` and `missing`, the public schema holds
+-- `users`, `progress`, `attempts` and `leaderboard` (username, xp, rank),
+-- which belong to that other app. `leaderboard` is empty and is reachable with
+-- the publishable key, which looked at first like leftover template junk worth
+-- dropping. It is not. Do not drop or alter those four tables from here, and do
+-- not enable row-level security on them without checking whether the other
+-- application relies on anonymous reads.
