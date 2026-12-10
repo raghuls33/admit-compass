@@ -101,7 +101,10 @@
     },
     /* Every write also lands on this device, so nothing is lost when the network fails. */
     async add(c, rec) {
-      if (!this.shared) await this.retry();
+      /* Not awaited on purpose. A request that reaches a paused project is what wakes it, but waiting
+         out the deadline would leave the button dead for six seconds. The report is saved locally now,
+         the project wakes in the background, and the next report reaches it. */
+      if (!this.shared) this.retry();
       const ok = this.shared ? await this.backend.write(c, rec).catch(() => false) : false;
       /* A duplicate the database refused is not kept on the device either, or it would be counted locally. */
       if (ok !== 'dup') await local.write(c, rec);
